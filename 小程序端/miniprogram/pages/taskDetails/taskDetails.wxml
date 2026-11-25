@@ -1,0 +1,81 @@
+<!--pages/taskDetails/taskDetails.wxml-->
+<!-- 任务要求，包含详细地址，姓名，手机号，送出时间，送到时间 -->
+<!-- 发起人 -->
+
+<view style="margin-top: 10px;"></view>
+<view class="taskDemand">
+   <!-- 信息栏 左右两部分 地址、姓名、手机号 - 箭头 -->
+   <view class="taskFirstInfo">
+    <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{task.addressHome.university}}-{{task.addressHome.campus}}-{{task.addressHome.detailAddress}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color: #007AFF; ">{{task.addressGo.university}}-{{task.addressGo.campus}}-{{task.addressGo.detailAddress}}</text>
+            </view>
+          
+        <view class="taskUserInfo">
+          <!-- 是任务的时候，还没有接单，不能查看，当变成订单的时候，可以查看 -->
+          <text>姓名：***，手机号：***
+          接单后可以查看用户信息 </text> 
+        </view>
+      </view>
+    
+   </view>
+   <!-- 送出时间以及剩余送达时间 -->
+    <view class="taskTimeInfo">
+        <text class="taskDepartTime">截止时间</text>
+        <!-- 使用截至时间和当前时间进行计算 -->
+        <view id="taskArriveTime" style="width: 30%;" bind:tap="showModal">{{task.taskDeadlineTime}}</view>
+    </view>
+</view>
+<!-- 任务描述 分为取快递|帮忙打印|购买东西|其他 -->
+<!-- <view class="OperaPeople">详细信息</view> -->
+<view class="taskDetails">
+  <!-- 任务价格  -->
+  <view class="taskPrice">
+    <text style="font-weight: bold;" >价格：</text>
+    <text style="color: red;font-weight: bold;">￥{{task.taskReward}}</text>
+  </view>
+  <!-- 物品信息 -->
+  <view class="productInfo">
+    <view>类   型：{{task.category}}</view>
+    <view>性别要求：{{task.taskSexdemand}}</view>
+    <view>物品个数：{{task.taskGoodsNum}}件</view>
+    <view>物品体积：{{task.taskSize}}</view>
+  </view>
+    <!-- 任务备注 -->
+  <view class="taskDesc">
+    <text style="font-weight: bold;">备注信息:
+        </text>
+    <text>{{task.taskTitle}}</text>
+  </view>
+
+</view>
+
+<!-- 完成任务所需要的必要信息：比如取快递的单号等 -->
+<view class="taskDetails">任务必要信息：加密中仅接单人可以查看</view>
+
+<view class="taskGet">
+  <movable-area class="taskGetContent" style="width:{{area_width}}%">滑动接单
+      <movable-view class='box' style='width:{{box_width}}rpx' friction="{{100}}" direction="horizontal" x="{{x}}" damping="{{500}}" bindchange="drag" bindtouchend="dragOver">
+        <view class='movable-icon'></view>
+      </movable-view>
+  </movable-area>
+</view>
+<!-- <view>-------------------------------</view> -->
+
+
+<!-- <slider min="10" max="60" show-value="true"></slider> -->
+
+
+
+
+
+

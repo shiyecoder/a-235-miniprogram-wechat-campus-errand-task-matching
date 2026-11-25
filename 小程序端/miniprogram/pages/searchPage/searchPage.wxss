@@ -1,0 +1,57 @@
+/* 在 .wxss 文件中 */
+
+/* 第一部分 搜索框样式 */
+.search-container {
+    margin: 30rpx;
+    margin-top: 10rpx;
+}
+.search-input {
+    border: none;
+    outline: none;
+    padding: 10rpx;
+    flex: 1;
+}
+/* .search-button{
+  width:auto;
+  border: 1px solid red;
+  border-radius: 20px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  padding-left: 10rpx;
+  padding-right: 10rpx;
+} */
+/* 第二部分 搜索历史样式 */
+/* 2.1 整体 */
+.history-container {
+  margin-top: 20rpx;
+  margin: 30rpx;
+}
+/* 2.2 搜索历史和清空 */
+.title-and-clear {
+  display: flex;
+  justify-content: space-between; /* 左右分布 */
+  align-items: center; /* 垂直居中对齐 */
+  margin-bottom: 10rpx; /* 可以调整标题和按钮之间的垂直间距 */
+}
+.history-title {
+  /* font-size: 16rpx; */
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+.history-item {
+  display: inline-block;
+  padding: 5rpx 10rpx;
+  border: 1px solid #ccc;
+  border-radius: 5rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  /* font-size: 14rpx; */
+  
+}
+.clear-history-btn {
+  font-size: 25rpx;
+  color: #007aff; /* 设置按钮颜色 */
+  margin-left: 10rpx; /* 设置按钮与标题之间的间距 */
+}
+
+  

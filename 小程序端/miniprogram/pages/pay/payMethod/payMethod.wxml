@@ -1,0 +1,65 @@
+<view style="margin: 25rpx;font-size: 40rpx;color: rgb(0, 0, 0);">
+交易剩余时间：
+    <text wx:if="{{minutes > 0 || seconds > 0}}">{{minutes}}:{{seconds < 10 ? '0' + seconds : seconds}}</text>
+        <text wx:else>支付已完成或超时</text>
+</view>
+
+<view style="background-color: white;padding: 25rpx;">
+    <view class='seria'>
+        <label class='seriac_name'>
+          订单编号
+          <text>{{task.taskCode}}</text>
+        </label>
+        <label class='seriac_start'>
+          {{task.taskStatus}}</label>
+    </view>
+    <view class='list'>
+        <image class='list_img' src='{{task_img[0]}}'></image>
+        <label class='list_name'>
+            <view>{{task.category}}</view>
+            <view>物品个数:{{task.taskGoodsNum}}个</view>
+            <view>物品体积:{{task.taskSize}}</view>
+            <view>性别要求:{{task.taskSexdemand}}</view>
+        </label>
+        <label class='list_money'>￥{{task.taskReward}}</label>
+    </view>
+
+    <view class="taskInfo">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <image src="../../../images/tasks/qi.png" class="inner-circle" mode="aspectFit"/>
+              </view>
+              <text class="taskLocation" style="color: #000000; ">{{task.addressHome.university}}{{task.addressHome.campus}}{{task.addressHome.detailAddress}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <image src="../../../images/tasks/zhong.png" class="inner-circle" mode="aspectFit"/>
+              </view>
+              <text class="taskLocation" style="color: #000000; ">{{task.addressGo.university}}{{task.addressGo.campus}}{{task.addressGo.detailAddress}}</text>
+            </view>
+    </view>
+</view>
+
+<!-- 支付方式 - 余额支付 -->
+<view style="margin: 25rpx;margin-bottom:10rpx;font-size: 25rpx;color: rgb(136, 136, 136);">支付方式</view>
+<view style="background-color: #fff;padding: 30rpx;border-radius: 30rpx;">
+  <view style="display: flex; align-items: center; justify-content: space-between;">
+    <view style="display: flex; align-items: center;">
+      <view style="width: 50rpx; height: 50rpx; background: #07c160; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28rpx; font-weight: bold;">¥</view>
+      <text style="margin-left: 20rpx; font-size: 32rpx;">余额支付</text>
+    </view>
+    <text style="font-size: 28rpx; color: #999;">余额：¥{{userBalance}}</text>
+  </view>
+  <view wx:if="{{balanceNotEnough}}" style="margin-top: 16rpx; padding: 16rpx; background: #fff3e0; border-radius: 10rpx; display: flex; align-items: center; justify-content: space-between;">
+    <text style="font-size: 24rpx; color: #ff9800;">余额不足，请先充值</text>
+    <text style="font-size: 24rpx; color: #07c160;" bindtap="goRecharge">去充值 ></text>
+  </view>
+</view>
+
+<view style="margin:20rpx;margin-top: 30rpx;">
+<button type="primary" style="background-color: rgb(86, 236, 86);border-radius: 30rpx;width: 100%;" bind:tap="paymentSuccess">确认支付</button>
+<button type="primary" style="background-color: rgb(228, 228, 228);border-radius: 30rpx;width: 100%;margin-top: 10rpx;" bind:tap="cancelOrder">取消订单</button>
+</view>
+
+<pay-dialog id="payDialog" show="{{showPayDialog}}" amount="{{task.taskReward}}" title="订单支付"
+            bind:confirm="onPayConfirm" bind:close="onPayClose" bind:success="onPayDone" />

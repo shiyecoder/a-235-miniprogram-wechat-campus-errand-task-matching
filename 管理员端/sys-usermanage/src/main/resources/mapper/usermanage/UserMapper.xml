@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.usermanage.mapper.UserMapper">
+    
+    <resultMap type="User" id="UserResult">
+        <result property="userId"    column="user_id"    />
+        <result property="openid"    column="openid"    />
+        <result property="phoneNumber"    column="phone_number"    />
+        <result property="username"    column="username"    />
+        <result property="password"    column="password"    />
+        <result property="FullName"    column="full_name"    />
+        <result property="Gender"    column="gender"    />
+        <result property="registrationTime"    column="registration_time"    />
+        <result property="LastLoginTime"    column="last_login_time"    />
+        <result property="avatarImage"    column="avatar_image"    />
+        <result property="userStatus"    column="user_status"    />
+        <result property="balance"    column="balance"    />
+        <result property="authStatus"    column="auth_status"    />
+        <result property="university"    column="university"    />
+        <result property="loginMethod"    column="login_method"    />
+        <result property="universityId"    column="university_id"    />
+        <result property="campusId"    column="campus_id"    />
+    </resultMap>
+
+    <sql id="selectUserVo">
+        select user_id, openid, phone_number, username, password, full_name, gender, registration_time, last_login_time, avatar_image, user_status, balance, auth_status, university, login_method, university_id, campus_id from user
+    </sql>
+
+    <select id="selectUserList" parameterType="User" resultMap="UserResult">
+        <include refid="selectUserVo"/>
+        <where>  
+            <if test="openid != null  and openid != ''"> and openid = #{openid}</if>
+            <if test="phoneNumber != null "> and phone_number = #{phoneNumber}</if>
+            <if test="username != null  and username != ''"> and username like concat('%', #{username}, '%')</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="FullName != null  and FullName != ''"> and full_name like concat('%', #{FullName}, '%')</if>
+            <if test="Gender != null "> and gender = #{Gender}</if>
+            <if test="registrationTime != null "> and registration_time = #{registrationTime}</if>
+            <if test="LastLoginTime != null "> and last_login_time = #{LastLoginTime}</if>
+            <if test="avatarImage != null  and avatarImage != ''"> and avatar_image = #{avatarImage}</if>
+            <if test="userStatus != null "> and user_status = #{userStatus}</if>
+            <if test="balance != null "> and balance = #{balance}</if>
+            <if test="authStatus != null  and authStatus != ''"> and auth_status = #{authStatus}</if>
+            <if test="university != null  and university != ''"> and university = #{university}</if>
+            <if test="loginMethod != null "> and login_method = #{loginMethod}</if>
+            <if test="universityId != null "> and university_id = #{universityId}</if>
+            <if test="campusId != null "> and campus_id = #{campusId}</if>
+        </where>
+    </select>
+    
+    <select id="selectUserByUserId" parameterType="Long" resultMap="UserResult">
+        <include refid="selectUserVo"/>
+        where user_id = #{userId}
+    </select>
+        
+    <insert id="insertUser" parameterType="User" useGeneratedKeys="true" keyProperty="userId">
+        insert into user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="openid != null and openid != ''">openid,</if>
+            <if test="phoneNumber != null">phone_number,</if>
+            <if test="username != null">username,</if>
+            <if test="password != null">password,</if>
+            <if test="FullName != null">full_name,</if>
+            <if test="Gender != null">gender,</if>
+            <if test="registrationTime != null">registration_time,</if>
+            <if test="LastLoginTime != null">last_login_time,</if>
+            <if test="avatarImage != null">avatar_image,</if>
+            <if test="userStatus != null">user_status,</if>
+            <if test="balance != null">balance,</if>
+            <if test="authStatus != null">auth_status,</if>
+            <if test="university != null">university,</if>
+            <if test="loginMethod != null">login_method,</if>
+            <if test="universityId != null">university_id,</if>
+            <if test="campusId != null">campus_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="openid != null and openid != ''">#{openid},</if>
+            <if test="phoneNumber != null">#{phoneNumber},</if>
+            <if test="username != null">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="FullName != null">#{FullName},</if>
+            <if test="Gender != null">#{Gender},</if>
+            <if test="registrationTime != null">#{registrationTime},</if>
+            <if test="LastLoginTime != null">#{LastLoginTime},</if>
+            <if test="avatarImage != null">#{avatarImage},</if>
+            <if test="userStatus != null">#{userStatus},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="authStatus != null">#{authStatus},</if>
+            <if test="university != null">#{university},</if>
+            <if test="loginMethod != null">#{loginMethod},</if>
+            <if test="universityId != null">#{universityId},</if>
+            <if test="campusId != null">#{campusId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUser" parameterType="User">
+        update user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="openid != null and openid != ''">openid = #{openid},</if>
+            <if test="phoneNumber != null">phone_number = #{phoneNumber},</if>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="FullName != null">full_name = #{FullName},</if>
+            <if test="Gender != null">gender = #{Gender},</if>
+            <if test="registrationTime != null">registration_time = #{registrationTime},</if>
+            <if test="LastLoginTime != null">last_login_time = #{LastLoginTime},</if>
+            <if test="avatarImage != null">avatar_image = #{avatarImage},</if>
+            <if test="userStatus != null">user_status = #{userStatus},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="authStatus != null">auth_status = #{authStatus},</if>
+            <if test="university != null">university = #{university},</if>
+            <if test="loginMethod != null">login_method = #{loginMethod},</if>
+            <if test="universityId != null">university_id = #{universityId},</if>
+            <if test="campusId != null">campus_id = #{campusId},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteUserByUserId" parameterType="Long">
+        delete from user where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteUserByUserIds" parameterType="String">
+        delete from user where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+</mapper>

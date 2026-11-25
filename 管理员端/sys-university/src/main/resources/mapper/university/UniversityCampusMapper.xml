@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.university.mapper.UniversityCampusMapper">
+    
+    <resultMap type="UniversityCampus" id="UniversityCampusResult">
+        <result property="campusId"    column="campus_id"    />
+        <result property="campusName"    column="campus_name"    />
+        <result property="universityId"    column="university_id"    />
+        <result property="description"    column="description"    />
+        <result property="dateAdded"    column="date_added"    />
+    </resultMap>
+
+    <sql id="selectUniversityCampusVo">
+        select campus_id, campus_name, university_id, description, date_added from university_campus
+    </sql>
+
+    <select id="selectUniversityCampusList" parameterType="UniversityCampus" resultMap="UniversityCampusResult">
+        <include refid="selectUniversityCampusVo"/>
+        <where>  
+            <if test="campusName != null  and campusName != ''"> and campus_name like concat('%', #{campusName}, '%')</if>
+            <if test="universityId != null "> and university_id = #{universityId}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="dateAdded != null "> and date_added like concat('%', #{dateAdded}, '%')</if>
+        </where>
+    </select>
+    
+<!--    <select id="selectUniversityCampusByCampusId" parameterType="Long" resultMap="UniversityCampusResult">-->
+<!--        <include refid="selectUniversityCampusVo"/>-->
+<!--        where campus_id = #{campusId}-->
+<!--    </select>-->
+        
+    <insert id="insertUniversityCampus" parameterType="UniversityCampus" useGeneratedKeys="true" keyProperty="campusId">
+        insert into university_campus
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="campusName != null and campusName != ''">campus_name,</if>
+            <if test="universityId != null">university_id,</if>
+            <if test="description != null">description,</if>
+            <if test="dateAdded != null">date_added,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="campusName != null and campusName != ''">#{campusName},</if>
+            <if test="universityId != null">#{universityId},</if>
+            <if test="description != null">#{description},</if>
+            <if test="dateAdded != null">#{dateAdded},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUniversityCampus" parameterType="UniversityCampus">
+        update university_campus
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="campusName != null and campusName != ''">campus_name = #{campusName},</if>
+            <if test="universityId != null">university_id = #{universityId},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="dateAdded != null">date_added = #{dateAdded},</if>
+        </trim>
+        where campus_id = #{campusId}
+    </update>
+
+    <delete id="deleteUniversityCampusByCampusId" parameterType="Long">
+        delete from university_campus where campus_id = #{campusId}
+    </delete>
+
+    <delete id="deleteUniversityCampusByCampusIds" parameterType="String">
+        delete from university_campus where campus_id in 
+        <foreach item="campusId" collection="array" open="(" separator="," close=")">
+            #{campusId}
+        </foreach>
+    </delete>
+
+<!--============================================================================================================-->
+
+    <resultMap type="UniversityCampusVo" id="UniversityCampusVoResult">
+        <result property="campusId" column="campus_id"/>
+        <result property="campusName" column="campus_name"/>
+        <result property="university" column="university_name"/>
+        <result property="universityId" column="university_id"/>
+        <result property="description" column="description"/>
+        <result property="dateAdded" column="date_added"/>
+    </resultMap>
+    <sql id="selectUniversityAndCampusVo">
+        SELECT uc.campus_id, uc.campus_name, uc.description, uc.date_added, u.university_name,u.university_id
+        FROM university_campus uc
+        JOIN university u ON uc.university_id = u.university_id
+    </sql>
+
+    <select id="selectUniversityAndCampusList" parameterType="UniversityCampusVo" resultMap="UniversityCampusVoResult">
+        <include refid="selectUniversityAndCampusVo"/>
+        <where>
+            <if test="campusName != null  and campusName != ''"> and campus_name like concat('%', #{campusName}, '%')</if>
+            <if test="university != null  and university != ''"> and university_name like concat('%', #{university}, '%')</if>
+        </where>
+    </select>
+
+    <!--通过校区ID查询出指定 校区 学校的 数据-->
+    <select id="selectUniversityCampusByCampusId" parameterType="Long" resultMap="UniversityCampusVoResult">
+        <include refid="selectUniversityAndCampusVo"/>
+        where campus_id = #{campusId}
+    </select>
+
+
+
+
+
+
+
+
+
+</mapper>

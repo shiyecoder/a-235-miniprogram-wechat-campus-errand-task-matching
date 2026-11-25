@@ -1,0 +1,131 @@
+<view class="details-view">
+
+<view class="details-title">
+      <image class="DetailsUserAva" src="{{helps_info.avatarImage}}"/>
+      <text style="margin-left: 15rpx;">{{helps_info.username}}</text>
+</view>
+</view>
+<view class="info-title" style="padding-left:25rpx;">
+   <text style="font-size: 18px;">{{helps_info.title}} </text> 
+   <text class="{{helps_info.categoryName==='校园闲置' ? 'reshell' : 'lostFound'}}">🔎 {{helps_info.categoryName}}
+    </text>
+</view>
+
+
+<view style="font-size:15px;font-weight:lighter;">
+        <view style="margin-left: 25rpx;margin-right: 25rpx;">
+            <view style="font-size: 17px;font-weight: 350;">
+            {{helps_info.description}}
+            </view>
+         </view>
+    </view>
+<!--商品幻灯片-->
+<view class="image-container"> 
+  <swiper indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" class="banner" duration="{{duration}}" circular="{{duration}}">
+    <block wx:for="{{helps_img}}" wx:key="goods_info">
+      <swiper-item>
+        <image src="{{item}}" class="slide-image" mode="aspectFill" data-src='{{imghref}}{{item}}' bindtap="previewImage"/>
+      </swiper-item>
+    </block>
+  </swiper>
+</view>
+
+<!--商品幻灯片 end-->
+<view class="info-price clear">
+
+<view class="info-price clear">
+  <view class='price'>￥{{helps_info.price}} </view>
+  <view class='fenxiang'>
+        <view style='height:20px;margin-top:8px;'>
+            <image src='../../../images/common/share.png' mode="aspectFill" />
+        </view>
+        <view>分享</view>
+  </view>
+</view>
+
+ </view>
+<!-- 操作面板 -->
+<view class="action">
+    <view class="item arrow" style="font-size:15px;font-weight:lighter;">
+        用户备注<view style="margin-left: 30rpx;font-size: 17px;font-weight: 350;">{{helps_info.remark}}</view>
+    </view>
+    <!-- <view class="item" style="font-size:15px;font-weight:lighter;">无忧退 快速退款 免费包邮</view> -->
+</view>
+
+
+<!--商品详情-->
+<!-- <view class='details_box'>
+  <view style="height:40px;line-height: 40px;border-bottom:1px solid #f5f5f5;">
+     <view style="font-size:17px;font-weight:lighter;">商品详情</view>
+  </view>
+  <view style='padding:10px 0px;background-color: rgb(236, 236, 236);padding: 10px;'>
+
+      <view class="item" style="font-size:15px;font-weight:lighter;">
+            品牌类型
+            <view style="margin-left: 30rpx;">
+              {{goods_info.goods_brand}}
+            </view>
+      </view>
+      <view class="item" style="font-size:15px;font-weight:lighter;">
+            生产地址
+            <view style="margin-left: 30rpx;">
+                {{goods_info.goods_productionAddress}}
+            </view>
+      </view>
+      <view class="item" style="font-size:15px;font-weight:lighter;">
+            生产厂商
+            <view style="margin-left: 30rpx;">
+                {{goods_info.goods_chagnjia}}
+            </view>
+      </view>
+      <view class="item" style="font-size:15px;font-weight:lighter;">
+            保质期（天数）:
+            <view style="margin-left: 30rpx;">
+              {{goods_info.qualityTime}}天
+            </view>
+      </view>
+
+  </view>
+</view> -->
+ 
+<view wx:if="{{hasMore}}" class="loadmore loading">正在加载111...</view>
+<view wx:else class="loadmore">没有更多内容了</view>
+
+
+<!--底部浮动 start-->
+<view class="foot-nav mt15">
+  <view class="flex con gridXt tc">
+    <view class="fast-links mr15 flex f12">
+      <view class="sub1">
+ 
+      </view>
+      <view class="sub gridYr" bindtap='shoucang'>
+        <view class='fenxiang'>
+            <view style='height:20px;margin-top:4px;'>
+                <image src='../../../images/functionIcon/liuyan.png' mode="aspectFill" />
+            </view>
+            <view>留言</view>
+        </view>
+      </view>
+      <view class="sub kefu">
+        <view class='fenxiang'>
+            <view style='height:20px;margin-top:4px;'>
+                <image src='../../../images/functionIcon/shoucang.png' mode="aspectFill" />
+            </view>
+            <view>收藏</view>
+        </view>
+      </view>
+      <view class="sub gridYr">
+        <!-- <view class='fenxiang'>
+            <view style='height:20px;margin-top:4px;'>
+                <image src='../../images/shoucang.png' mode="aspectFill" />
+            </view>
+            <view>收藏</view>
+        </view> -->
+      </view>
+    </view>
+    <view class="add-cart sub f16">
+      <button class="add-cart-btn" bindtap='buy'>删除</button>
+    </view>
+  </view>
+</view>

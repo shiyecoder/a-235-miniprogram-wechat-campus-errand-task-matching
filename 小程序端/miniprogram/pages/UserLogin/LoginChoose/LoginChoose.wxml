@@ -1,0 +1,39 @@
+<!-- 背景装饰 -->
+<view class="bg-circle bg-circle-1"></view>
+<view class="bg-circle bg-circle-2"></view>
+
+<view class="login-page">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo-wrapper">
+      <image class="logo-img" src="../../../images/default_avatar.png" mode="aspectFill"></image>
+    </view>
+    <text class="app-name">校园跑腿</text>
+    <text class="app-slogan">智能匹配 · 便捷生活</text>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="btn-section">
+    <button class="btn-wechat" bind:tap="loginChoose" data-index="1">
+      <text class="btn-icon">💬</text>
+      <text>微信一键登录</text>
+    </button>
+    <button class="btn-account" bind:tap="loginChoose" data-index="2">
+      <text class="btn-icon">👤</text>
+      <text>账号密码登录</text>
+    </button>
+  </view>
+
+  <!-- 协议 -->
+  <view class="agreement-section">
+    <view class="agreement-row" bindtap="togglePrivacyAgreement">
+      <view class="check-box {{agreePrivacyPolicy ? 'checked' : ''}}">
+        <text wx:if="{{agreePrivacyPolicy}}" class="check-mark">✓</text>
+      </view>
+      <text class="agreement-text">我已阅读并同意</text>
+      <text class="agreement-link" catchtap="goToLinkPage">《用户隐私政策》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" catchtap="goToLinkPage">《服务协议》</text>
+    </view>
+  </view>
+</view>

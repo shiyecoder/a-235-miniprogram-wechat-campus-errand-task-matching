@@ -1,0 +1,366 @@
+<!--pages/myOrder/myOrder.wxml-->
+<!-- <text>订单界面</text> -->
+<!-- 第一部分 导航栏部分 -->
+<view style="position:fixed;width:100%; top:0px; z-index:999;background-color: white;">
+  <view class="navigation_choose">
+      <!-- myDistribution我的配送 -->
+      <!-- 我是用户 -->
+      <button class="module {{activeTab === 'waitGet' ? 'active' : ''}}"  bindtap="switchTab" data-tab="waitGet"
+      style="font-size: 15px;margin-left: 20rpx;">待收货</button>
+
+      <!-- 我是骑手 -->
+      <button class="module {{activeTab === 'myDistribution' ? 'active' : ''}}" 
+      bindtap="switchTab" data-tab="myDistribution"
+      style="font-size: 15px;">我在配送</button>
+
+      <!-- 无论骑手ID等于我或者用户ID等于我 只要是完成得就显示-->
+      <button class="module {{activeTab === 'alreadyComplete' ? 'active' : ''}}"
+      bindtap="switchTab" data-tab="alreadyComplete"
+      style="font-size: 15px;">已经完成</button>
+
+      <!-- 全部显示出来 -->
+      <button class="module {{activeTab === 'allOrder' ? 'active' : ''}}"
+      bindtap="switchTab" data-tab="allOrder"
+      style="font-size: 15px;margin-right: 20rpx;">全部订单</button>
+    </view>
+</view>
+
+<!-- 
+  第二部分 默认是我发布的订单
+  ① 别人帮我取的订单 
+  -->
+<view class="taskArea_list" wx:if="{{activeTab === 'waitGet'}}">
+  <view class="show_publish_order">
+    <view wx:for="{{orderVos}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToMyOrderDetails">
+      <!-- 跳转到订单详情界面 -->
+      <view class="order-item">
+          <!-- 头像、标题、时间 -->
+          <view class="order-header"  bind:tap="selectOrderIngByOpenId">
+              <view class="order-title">
+                <!-- 头像 -->
+                <image class="taskUserAva" src="{{item.publisherAvatar}}"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">{{item.publisherUsername}}</text>
+                  <!-- 发布时间 -->
+                  <text class="taskPublishTime" style="margin-left: 15rpx;font-weight: normal;font-size: 25rpx;border: 3rpx solid #cacaca; border-radius: 20rpx;padding-left: 10rpx;padding-right: 10rpx;">12月6日</text>
+                </view>
+              </view>
+            <text class="order-time tagCate"> #{{item.categoryName}}</text>
+          </view>
+          <!-- 订单描述 -->
+          <view class="order-description">
+          <!-- <view class="order-description"  bind:tap="selectOrderIngByOpenId"> -->
+            <view><text>性别要求：{{item.taskSexDemand}}</text></view>
+            <view><text>物品个数：{{item.taskGoodsNum}}个</text></view>
+            <view><text>物品体积：{{item.taskSize}}</text></view>
+          </view>
+          <!-- 起点-终点 -->
+          <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.orderAddressHomeUniversity}}-{{item.orderAddressHomeCampus}}-{{item.orderAddressHomeDetail}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">{{item.orderAddressGoUniversity}}-{{item.orderAddressGoCampus}}-{{item.orderAddressGoDetail}}</text>
+            </view>
+          </view>
+          <!-- 价格与操作按钮 -->
+          <!-- <view class="order-footer">
+            <text class="order-price">单价：￥{{item.orderReward}}</text>
+            <view class="order-footer-right">
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="../../images/order/phone.png"
+                  style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <image src="../../images/order/sixin.png" style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+            </view>
+          </view>
+          </view> -->
+      </view>
+    </view>
+  </view>
+</view>
+<!-- 
+  第二部分 我在配送的订单 
+  ② 当点击了我在配送的时候，就会通过用户的 openid等信息进行
+-->
+<view class="taskArea_list" wx:if="{{activeTab === 'myDistribution'}}">
+  <view class="show_publish_order">
+
+    <view wx:for="{{orderVos}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToOrderDetails">
+      <!-- 跳转到订单详情界面 -->
+      <view class="order-item">
+          <!-- 头像、标题、时间 -->
+          <view class="order-header"  bind:tap="selectOrderIngByOpenId">
+              <view class="order-title">
+                <!-- 头像 -->
+                <image class="taskUserAva" src="{{item.publisherAvatar}}"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">{{item.publisherUsername}}</text>
+                  <!-- 发布时间 -->
+                  <text class="taskPublishTime" style="margin-left: 15rpx;font-weight: normal;font-size: 25rpx;border: 3rpx solid #cacaca; border-radius: 20rpx;padding-left: 10rpx;padding-right: 10rpx;">12月6日</text>
+                </view>
+              </view>
+            <text class="order-time tagCate"> #{{item.categoryName}}</text>
+          </view>
+          <!-- 订单描述 -->
+          <view class="order-description"  bind:tap="selectOrderIngByOpenId">
+            <view><text>性别要求：{{item.taskSexDemand}}</text></view>
+            <view><text>物品个数：{{item.taskGoodsNum}}个</text></view>
+            <view><text>物品体积：{{item.taskSize}}</text></view>
+          </view>
+          <!-- 起点-终点 -->
+          <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.orderAddressHomeUniversity}}-{{item.orderAddressHomeCampus}}-{{item.orderAddressHomeDetail}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">{{item.orderAddressGoUniversity}}-{{item.orderAddressGoCampus}}-{{item.orderAddressGoDetail}}</text>
+            </view>
+          </view>
+          <!-- 价格与操作按钮 -->
+          <view class="order-footer">
+            <text class="order-price">单价：￥{{item.orderReward}}</text>
+            <!-- 右边的私信和电话 -->
+            <view class="order-footer-right">
+              <!-- 私信 -->
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="../../images/order/phone.png"
+                  style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <!-- 电话 -->
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <!-- 电话 -->
+                <image src="../../images/order/sixin.png" style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+            </view>
+          </view>
+          </view>
+      </view>
+    </view>
+  </view>
+  
+
+</view>
+<!-- 
+  第二部分 已经完成的订单
+  ③ 已经完成的订单 
+    通过该用户的openid查询出所有与该用户相关的，已经完成的订单
+    然后进行显示
+    在右上角写一个标签，标注（我的接单/我发布的)
+-->
+<view class="taskArea_list" wx:if="{{activeTab === 'alreadyComplete'}}">
+  <view class="show_publish_order">
+    <view wx:for="{{orderVos}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToOrderDetails">
+      <!-- 跳转到订单详情界面 -->
+      <view class="order-item">
+          <!-- 头像、标题、时间 -->
+          <view class="order-header"  bind:tap="selectOrderIngByOpenId">
+              <view class="order-title">
+                <!-- 头像 -->
+                <image class="taskUserAva" src="{{item.publisherAvatar}}"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">{{item.publisherUsername}}</text>
+                  <!-- 发布时间 -->
+                  <!-- <text class="taskPublishTime" style="margin-left: 15rpx;font-weight: normal;font-size: 25rpx;border: 3rpx solid #cacaca; border-radius: 20rpx;padding-left: 10rpx;padding-right: 10rpx;">12月6日</text> -->
+                </view>
+              </view>
+            <text class="order-time tagCate"> #{{item.categoryName}}</text>
+          </view>
+          <!-- 订单描述 -->
+          <view class="order-description"  bind:tap="selectOrderIngByOpenId">
+            <view><text>性别要求：{{item.taskSexDemand}}</text></view>
+            <view><text>物品个数：{{item.taskGoodsNum}}个</text></view>
+            <view><text>物品体积：{{item.taskSize}}</text></view>
+          </view>
+          <!-- 起点-终点 -->
+          <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.orderAddressHomeUniversity}}-{{item.orderAddressHomeCampus}}-{{item.orderAddressHomeDetail}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">{{item.orderAddressGoUniversity}}-{{item.orderAddressGoCampus}}-{{item.orderAddressGoDetail}}</text>
+            </view>
+          </view>
+          <!-- 价格与操作按钮 -->
+          <view class="order-footer">
+            <text class="order-price">单价：￥{{item.orderReward}}</text>
+            <!-- 右边的私信和电话 -->
+            <view class="order-footer-right">
+              <!-- 私信 -->
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="../../images/order/phone.png"
+                  style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <!-- 电话 -->
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <!-- 电话 -->
+                <image src="../../images/order/sixin.png" style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+            </view>
+          </view>
+          </view>
+      </view>
+    </view>
+      <!-- <view class="order-item">
+          <view class="order-header"  bind:tap="selectAlreadyCompletOrderIngByOpenId">
+              <view class="order-title">
+                <image class="taskUserAva" src="https://636c-cloud1-7g01br1f58442f50-1323588102.tcb.qcloud.la/DefaultAvatar.jpg?sign=459f19eaefc378ce98418404061d8480&t=1704894632"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">取快递</text>
+                  <text class="taskPublishTime" style="margin-left: 15rpx;font-weight: normal;font-size: 25rpx;border: 3rpx solid #cacaca; border-radius: 20rpx;padding-left: 10rpx;padding-right: 10rpx;">12月6日</text>
+                </view>
+              </view>
+            <view class="taskCategories" style="background-color: #A0E7F8;"><text class="taskCategoriesText">帮取快递</text></view>
+          </view>
+          <view class="order-description"  bind:tap="selectWaitGetOrderIngByOpenId">
+            <view><text>性别要求：不限制</text></view>
+            <view><text>物品个数：1个</text></view>
+            <view><text>物品体积：小件/大件/文件/帮忙购物/其他</text></view>
+          </view>
+          <view class="taskInfo"  bind:tap="selectWaitGetOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">桂林航天工业学院-南校区-天和苑1号楼-601</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">桂林航天工业学院-南校区-天和苑1号楼-601</text>
+            </view>
+          </view>
+          <view class="order-footer">
+            <text class="order-price">单价：￥200</text>
+            <view class="order-footer-right">
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="https://636c-cloud1-7g01br1f58442f50-1323588102.tcb.qcloud.la/order/message.png?sign=a0db6b51d2adaefba1941e3b2fdadb20&t=1704951551"
+                  style="width: 80rpx;height: 80rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <image src="https://636c-cloud1-7g01br1f58442f50-1323588102.tcb.qcloud.la/order/phoneNumber.png?sign=2f0e3a4c945b2edf625da380010d33e5&t=1704944841" style="width: 80rpx;height: 80rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+          </view>
+          </view>
+      </view> -->
+  </view>
+</view>
+<!-- 
+  第二部分 全部订单
+  ④ 全部订单
+    分为：待收货，配送中，已完成，已取消，纠纷中等
+-->
+<view class="taskArea_list" wx:if="{{activeTab === 'allOrder'}}">
+  <view class="show_publish_order">
+    <view wx:for="{{orderVos}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToOrderDetails">
+      <!-- 跳转到订单详情界面 -->
+      <view class="order-item">
+          <!-- 头像、标题、时间 -->
+          <view class="order-header"  bind:tap="selectOrderIngByOpenId">
+              <view class="order-title">
+                <!-- 头像 -->
+                <image class="taskUserAva" src="{{item.publisherAvatar}}"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">{{item.publisherUsername}}</text>
+                  <!-- 发布时间 -->
+                  <!-- <text class="taskPublishTime" style="margin-left: 15rpx;font-weight: normal;font-size: 25rpx;border: 3rpx solid #cacaca; border-radius: 20rpx;padding-left: 10rpx;padding-right: 10rpx;">12月6日</text> -->
+                </view>
+              </view>
+            <text class="order-time tagCate"> #{{item.categoryName}}</text>
+            <text class="order-time tagCate"> #{{item.orderStatus}}</text>
+          </view>
+          <!-- 订单描述 -->
+          <view class="order-description"  bind:tap="selectOrderIngByOpenId">
+            <view><text>性别要求：{{item.taskSexDemand}}</text></view>
+            <view><text>物品个数：{{item.taskGoodsNum}}个</text></view>
+            <view><text>物品体积：{{item.taskSize}}</text></view>
+          </view>
+          <!-- 起点-终点 -->
+          <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.orderAddressHomeUniversity}}-{{item.orderAddressHomeCampus}}-{{item.orderAddressHomeDetail}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">{{item.orderAddressGoUniversity}}-{{item.orderAddressGoCampus}}-{{item.orderAddressGoDetail}}</text>
+            </view>
+          </view>
+          <!-- 价格与操作按钮 -->
+          <view class="order-footer">
+            <text class="order-price">单价：￥{{item.orderReward}}</text>
+            <!-- 右边的私信和电话 -->
+            <view class="order-footer-right">
+              <!-- 私信 -->
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="../../images/order/phone.png"
+                  style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <!-- 电话 -->
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <!-- 电话 -->
+                <image src="../../images/order/sixin.png" style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+            </view>
+          </view>
+          </view>
+      </view>
+    </view>
+
+  </view>
+</view>
+
+
+<view wx:if="{{hasMore}}" class="loadmore loading">正在加载...</view>
+<view wx:else class="loadmore">没有更多内容了</view>

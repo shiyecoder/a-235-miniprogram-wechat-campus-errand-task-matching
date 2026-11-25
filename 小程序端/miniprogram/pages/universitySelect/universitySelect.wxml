@@ -1,0 +1,26 @@
+<!-- 搜索框 -->
+<view class="container1">
+  <view class="search-bar">
+    <!-- <image class="search-icon" src="../../images/th.jpg" /> -->
+    <icon class="icon-small" type="search" size="20" style="margin-left: 20rpx;margin-right: 20rpx;"></icon>
+    <input class="search-input" type="text" placeholder="搜索" />
+  </view>
+</view>
+
+<!-- 学校显示 -->
+<block wx:for="{{list}}" wx:key="index">
+        <!-- 包裹图片+两行文字 id="{{index}}"是给按下了那个item记录-->
+        <view class="view_tupian_wenzi" bindtap="click" id="{{index}}">
+
+            <image class="image_1" mode="widthFix" src="{{item.universityIconUrl}}" />
+            <!-- 包裹两行文字 -->
+            <view class="view_wenzi2">
+                <view style="font-weight: bold;margin-bottom: 8rpx;">{{item.universityName}}</view>
+                <text class="{{item.use_status === '已开通'?'text_small':'text_smallIf'}}">{{item.use_status}}</text>
+            </view>
+            <image class="image_2" style="margin-left: auto;" mode="widthFix" src="../../images/next.png" />
+        </view>
+</block>
+
+
+

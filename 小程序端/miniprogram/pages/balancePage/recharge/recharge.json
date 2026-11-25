@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "pay-dialog": "/components/payDialog/payDialog"
+  },
+  "navigationBarTitleText": "余额充值"
+}

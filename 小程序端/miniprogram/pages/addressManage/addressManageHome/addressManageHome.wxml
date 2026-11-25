@@ -1,0 +1,29 @@
+<view class='list-item' wx:for="{{addressList}}" wx:for-item="addressItem" wx:for-index="index" wx:key="index" data-index="{{index}}" >
+    <view class='item-head'>
+        <text>{{addressItem.recipientName}}</text>
+        <text class='right'>{{addressItem.phoneNumber}}</text>
+    </view>
+    <view class='item-desc'>
+        <view>{{addressItem.province}} - {{addressItem.city}} - {{addressItem.district}}</view>
+        <text>{{addressItem.university}} - {{addressItem.campus}}</text>
+        <text> - {{addressItem.detailAddress}}</text>
+    </view>
+    <view class='item-edit'>
+        <view class='left'>
+            <switch type="checkbox" bindchange="beDefault" data-index="{{index}}" checked="{{addressItem.isDefault==1?true:false}}" disabled="{{addressItem.isDefault==1 ? true : false}}" />
+                <text class='ctr'>设为默认</text>
+        </view>
+        <view class='right'>
+            <text class="chk-active" bindtap="editAddressByAddressId" data-id="1" data-index="{{index}}">编辑</text> -
+            <text class="chk-active" bind:tap="deleteAddressByUserId" data-id="1" data-index="{{index}}">删除</text>
+        </view>
+    </view>
+</view>
+<view wx:if="{{addressList.length <= 0}}">
+  <!-- 当 addressList 为空时显示 "暂时没有数据" -->
+  <!-- <view wx:if="{{hasMore}}" class="loadmore loading">正在加载...</view> -->
+<view class="loadmore">没有更多内容了</view>
+</view>
+<view style="margin: 10rpx;">
+    <button bind:tap="toAddAddressPage" type="default" style="width: 100%;border-radius: 20rpx;">新增地址</button>
+</view>

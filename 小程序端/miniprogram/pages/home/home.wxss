@@ -1,0 +1,314 @@
+/* 给页面添加整体的背景色 */
+page {
+  background: #F0EFF4;
+  padding-bottom: 24rpx;
+}
+/* 轮播图 */
+/* swiper标签选择器 */
+.swiper_lun {
+  overflow: hidden;
+  width: 100%;
+  height: 410rpx;
+  background-color: white;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25rpx;
+  position: relative; 
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2);
+}
+/* swiper-item标签选择器 */
+swiper-item {
+  width: 100%;
+  height: 410rpx;
+}
+/* 后代选择器 */
+swiper image {
+  width: 100%;
+  height: 410rpx;
+}
+/* 轮播图上面的文字，后面在数据库中获取到值 */
+.location{
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center; /* 垂直居中 */
+  position: absolute;
+  top: 40rpx;
+  left: 40rpx;
+  background-color: black;
+  opacity: 0.5;
+  color: white;
+  z-index: 999;
+  padding-right: 20rpx;
+  border-radius: 15rpx;
+}
+.location text{
+  margin-left: 10rpx; /* 图片和边框的距离 */
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+/* 主界面 第二部分 */
+.button_s{
+  padding: 10px;
+  padding-bottom: 0px;
+  /* box-shadow: 0 0 10rpx rgba(255, 4, 4, 0.788); */
+}
+.buttons {
+  /* box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2); */
+  margin-top: 10rpx;
+  width: 100%;
+  background-color: white;
+  border-radius: 25rpx;
+}
+.buttons .line{
+  display: flex;
+}
+.button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 24rpx;
+  width: 120rpx;
+  margin-left:45rpx ;
+}
+/* 功能专区：按钮中的图片 */
+.button image {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 1rpx;
+}
+.button text {
+  margin-bottom: 30rpx;
+}
+
+
+/* 分类标签 */
+.reshell{
+  font-size: 20rpx;
+  background-color: #fff7ed;
+  border-radius: 20rpx;
+  padding: 4rpx 12rpx;
+  color: #ff9900;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lostFound{
+  font-size: 20rpx;
+  background-color: #edf8f8;
+  border-radius: 20rpx;
+  padding: 4rpx 12rpx;
+  color: #00bfc8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+/* 咨询助理在线客服样式实现 */
+.online {
+  height: 88rpx;
+  width: 90% !important;
+  background: #fff;
+  padding: 0 30rpx ;
+  margin: 24rpx 0;
+  margin-left: 5%;
+  line-height: 88rpx;
+  text-align: left;
+  /* 父元素设置相对定位 */
+  position: relative;
+  border-radius: 20rpx;
+}
+.online>image {
+  width: 60rpx;
+  height: 60rpx;
+  vertical-align: middle;
+  /* 想要拉近顶部的距离，则设置负值 */
+  margin-top: -8rpx;
+  /* 想要拉开右侧距离，则设置正值 */
+  margin-right: 10rpx;
+}
+.online>text {
+  font-size: 28rpx;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+/* 接单区推荐 */
+.RecommendArea{
+  padding: 5px;
+  padding-bottom: 0px;
+}
+/* 商家区域 */
+.Shopper{
+  display: flex;
+  justify-content: space-between; /* 元素左右对齐 */
+  align-items: center; /* 元素垂直居中对齐 */
+  margin-top: 10rpx;
+  margin-left: 5px;
+  margin-right: 5px;
+  /* border-bottom: 1rpx solid #e7e0e0;  */ 
+  margin-bottom: 30rpx;
+}
+.text-order{
+  color: #00b7ff;
+  /* font-size: 30rpx; */
+  margin-left: 10px;
+  font-weight: bold;
+  /* border-bottom: 10rpx solid #00b7ff; */
+
+}
+.text-all{
+  font-size: 25rpx;
+  margin-right: 30rpx;
+}
+.box-three-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-right: 10rpx;
+}
+/* 接单显示区 */
+.show_publish_order {
+  /* width: 100%; */
+  border-radius: 8px;
+  /* 在RecommendArea还有5px */
+  padding: 5px;
+  /* background-color: #ffffff; */
+}
+/* 接单区列表 */
+.task-item {
+  background-color: #ffffff;
+  margin-top: 15rpx;
+  /* background-color: #ffffff; */
+  /* margin-bottom: 10px; */
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2);
+  display: flex;
+}
+.left-column {
+  /* padding: 10rpx; */
+  margin-right: 10px;
+  flex: 1;
+}
+
+.right-column {
+  flex: 5;
+  padding-left: 10rpx; 
+  display: grid;
+  grid-template-columns: 1fr; /* 设置为一列 */
+  grid-gap: 10rpx; /* 控件之间的间距 */
+  height: 200rpx;
+}
+
+
+
+
+/* 万能广场显示 */
+.content{
+  display: flex;
+  padding: 0 10rpx;
+}
+.left{
+  width:49%;
+  margin-right: 2%;
+}
+.right{
+  width: 49%;
+}
+.product-item{
+  border-radius: 16rpx;
+  background-color: #fff;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.08);
+}
+.product-img image{
+  width: 100%;
+  display: block;
+}
+.product-body{
+  padding: 16rpx 20rpx 20rpx;
+}
+.product-item .product-title{
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+}
+.product-desc{
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+}
+.product-item .product-price{
+  color: #f20c59;
+  font-weight: 700;
+  font-size: 32rpx;
+  margin-top: 12rpx;
+}
+.product-footer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+.product-user{
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  flex: 1;
+  margin-right: 10rpx;
+}
+.product-avatar{
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.product-avatar-default{
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: #A0E7F8;
+  color: #fff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.product-username{
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* 内容加载，最底部的内容  */
+.loadmore {
+color: #888;
+font-size: 30rpx;
+line-height: 100rpx;
+text-align: center;
+}

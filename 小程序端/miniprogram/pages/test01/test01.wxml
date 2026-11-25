@@ -1,0 +1,79 @@
+<!-- 第一部分 个人登录以及余额样式 -->
+<view class="head-box" >
+    <!-- 用户头像和昵称 -->
+    <view class="top-box">
+        <view class="userinfo">
+            <view class="userinfo">
+            <image class="head" src="../../images/not-login.png" mode="widthFix"></image>
+            <view class="account">080888801</view>
+            </view>
+            <view class="arrow">▶</view>
+        </view>
+    </view>
+    <!-- 余额模块 -->
+    <view class="level balance_box">
+        <view>
+            <view class="money">
+                <text>余额</text>
+                <text class="money-text">￥{{user.balance}}</text>
+            </view>
+            <view class="balance_text">点击查看详情可以提现！</view>
+        </view>
+        <view class="share-btn" bind:tap="selectDetails">查看详情</view>
+    </view>
+</view>
+
+<!-- 第二部分 所在学校样式 -->
+<view class="level universityCurrent">
+    <view style="display: flex;flex: 3;justify-content: center;">所在学校</view>
+    <view style="display: flex;flex: 3;align-items: center;margin-right: 20rpx;" bind:tap="chooseCollege" >
+      <image class="right" src="{{right_arrow}}" mode="widthFix"> </image>
+        {{user.university===null?"请点击选择学校":user.university}}
+    </view>
+</view>
+
+
+<view class="box">
+  <view class="level">
+    <view class="title">我的订单</view>
+    <view class="tip">全部 ▶</view>
+  </view>
+  <!-- 菜单栏 -->
+  <view class="nav-box">
+    <block wx:for="{{navList}}" wx:for-index="index" wx:for-item="item" wx:key="item">
+      <view class="nav" bind:tap="navClick" data-item="{{item}}">
+        <text>{{item.count}}</text>
+        <text class="gray">{{item.title}}</text>
+      </view>
+    </block>
+  </view>
+  <!-- 其他 -->
+  <view class="level row">
+    <view class="left">通知消息</view>
+    <view class="tip read">未读</view>
+  </view>
+  <view class="level row">
+    <view class="left">个人信息</view>
+    <view class="tip read">点击头像跳转到个人信息</view>
+  </view>
+  <view class="level row">
+    <view class="left">骑手认证</view>
+    <view class="tip read">已认证</view>
+  </view>
+  <view class="level row" bind:tap="toPageChoose">
+    <view class="left">地址管理</view>
+    <view class="tip">▶</view>
+  </view>
+  <view class="level row">
+    <view class="left">余额管理</view>
+    <view class="tip">▶</view>
+  </view>
+  <!-- <view class="level row">
+    <view class="left">设置</view>
+    <view class="tip">▶</view>
+  </view> -->
+  <view class="level row">
+    <view class="left">退出登录</view>
+    <view class="tip">▶</view>
+  </view>
+</view>

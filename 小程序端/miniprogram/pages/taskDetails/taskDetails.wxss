@@ -1,0 +1,172 @@
+/* pages/taskDetails/taskDetails.wxss */
+/* 第一部分模块 */
+page{
+  background-color: #f5f5f5;
+}
+/* 发起人与接单人 */
+.OperaPeople{
+  margin: 10px;
+  padding-left: 15px;
+  font-weight: bold;
+}
+
+/* 任务要求 */
+.taskDemand {
+  margin: 10px;
+  background-color: #ffffff;
+  /* background-color: #ffffff; */
+  margin-top: 0px;
+  /* margin-bottom: 10px; */
+  padding: 15px;
+  border-radius: 10px;
+  /* box-shadow: 0 0 10rpx rgba(183, 255, 255, 0.733); 水平偏移量, 垂直偏移量, 模糊半径, 阴影颜色 */
+}
+/* 第一部分 样式 第一行 */
+.taskFirstInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e2e2;
+}
+.taskAddress {
+  font-size: 35rpx;
+  color: rgb(204, 4, 4);
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: flex-start; /* 左对齐 */
+  position: relative;
+}
+.rounded-circle {
+  width: 30px; /* 圆形的直径，可根据需要调整 */
+  height: 30px; /* 圆形的直径，可根据需要调整 */
+  border-radius: 50%; /* 使元素变成圆形 */
+  overflow: hidden; /* 隐藏圆形外部溢出的部分 */
+  /* display: flex; */
+}
+.inner-circle {
+  width: 100%; /* 宽度充满圆形 */
+  height: 100%; /* 高度充满圆形 */
+  /* 设置背景颜色 */
+  background-color: #42f593; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(250, 250, 250); /* 文字颜色 */
+  font-size: 12px; /* 文字大小 */
+}
+.taskLocation{
+  flex:14;
+  margin-left: 20rpx;
+}
+.taskUserInfo{
+  font-size: 30rpx;
+  margin-bottom: 15rpx;
+}
+.imageSize{
+  display: flex;
+    flex-direction: column;
+  /* flex: 1; */
+  width: 25px;
+  height: 20px;
+}
+/* 时间限制 */
+.taskTimeInfo {
+  display: flex;
+  /* 水平布局，左右对齐 */
+  justify-content: space-between;
+  align-items: center;
+}
+.taskDepartTime {
+  flex: 1;
+  font-size: 35rpx;
+  color: rgb(83, 83, 83);
+  font-weight: bold;
+}
+/* 剩余到达时间 */
+#taskArriveTime{
+  flex: 1;
+  padding: 0%;
+  /* background-color: #0adfee; */
+  color: rgb(204, 4, 4);
+  margin-right: 0%;
+  /* padding: 8px 16px; */
+  /* border: none; */
+  border-radius: 4px;
+  font-weight: normal;
+  cursor: pointer;
+  text-align: center;
+  /* 设置剩余时间右对齐 */
+  display: flex;
+  justify-content: flex-end;
+}
+/* 第二部分 */
+.taskDetails{
+  margin: 10px;
+  background-color: #ffffff;
+  /* background-color: #ffffff; */
+  margin-top: 0px;
+  /* margin-bottom: 10px; */
+  padding: 15px;
+  border-radius: 10px;
+  /* box-shadow: 0 0 10rpx rgba(183, 255, 255, 0.733); 水平偏移量, 垂直偏移量, 模糊半径, 阴影颜色 */
+}
+/* 任务价格 */
+.taskPrice{
+  display: flex;
+  margin-left: 10px;
+  margin-right: 10px;
+  justify-content:space-between;
+  border-bottom: 1px solid #e2e2e2;
+}
+.productInfo{
+  margin-top: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+/* 任务备注 */
+.taskDesc{
+  margin-top: 10px;
+  /* display: flex; */
+  margin-left: 10px;
+  margin-right: 10px;
+  /* justify-content:space-between; */
+  border-bottom: 1px solid #e2e2e2;
+}
+
+/* 第三部分 */
+/* -----------滑块任务获取--------------- */
+.taskGet {
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1); 
+  /* 水平偏移量, 垂直偏移量, 模糊半径, 阴影颜色 */
+}
+.taskGetContent{
+  margin: 0 auto;
+  /* margin-top: 20rpx; */
+  height: 90rpx;
+  background: #ffffff;
+  color: rgb(77, 77, 77);
+  border-radius: 10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:16px;
+}
+.box{
+  width: 120rpx;
+  height: 90rpx;
+  background-color: #fc5b13;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.movable-icon{
+  width: 60rpx;
+  height: 60rpx;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACVElEQVR4Xu3aLY/VQBTG8f8TVgErFk2wGDyCVbwm4PgQJDgQJKt2eRFkNyTgcXwGDLsECwaFIQGHIgENqEOadJPmht5OOzOlZ9ra3p47z29O78t0xMwPzTw/C8DSATMXWG6BmTfA8iG43AIht4CZPQAeA1+AO5I+hFy37jVmtgm8BC4DB5KexdYccn1nB5jZGeA7sFG/wR/gpqR3Q97w+BozewTsNmq8kHQ/puaQa0MALgCfVopHI5jZIXBtpe7oCCEAJ4BqsFWrNo8oBDO7Bbz+x6yNitAJUA3QzE4Cb4DtxAj3gOf/EyEIoGSEYIBSEXoBlIjQG6A0hEEAJSEMBigFIQqgBIRoAO8ISQA8IyQDyIywAzzN8YsxKYBHhOQA3hCyAHhCyAbgBSErgAeE7AANhGoJ7WLi9YTob4dRAGqE08DbFoRLkj4OWdMzszaEXUlPumqOBtCBcCjpRtdg2863IPwCzkn6sa7u2ABtS2tHkq4nBvgNnJX0cxIAHeuKOW6BPUnVs4y1xygdkHFRdfofglMOX7VG1g6YevisAB7CZwPwEj4LgKfwyQG8hU8KkDF81ueHSb4FvIZP0gGew0cDeA8fBVBC+MEApYQfBFBS+N4ApYXvBVBi+GCAUsP3Aai2s1Xb2prHPLbJmdl54HPK8PUC6RFwdaXuqHsEgzrAzLaAb8CperBRM38c2Mz2gIcNgNHDBwHUs3UbeAV8Be5Ket+12Nh1vrFZ+gqwP9nN0l1BvJ9P8m/QM8IC4Hn2Uox96YAUip5rLB3gefZSjH32HfAX1fX6UCbefU0AAAAASUVORK5CYII=) no-repeat center center;
+  background-size: 100% 100%;
+}

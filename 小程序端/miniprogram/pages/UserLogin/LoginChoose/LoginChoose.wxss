@@ -1,0 +1,164 @@
+page {
+  height: 100%;
+  background: linear-gradient(160deg, #e0f4fb 0%, #ffffff 50%, #f0f9ff 100%);
+  overflow: hidden;
+}
+
+/* 背景装饰圆 */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  z-index: 0;
+}
+.bg-circle-1 {
+  width: 500rpx;
+  height: 500rpx;
+  background: rgba(160, 231, 248, 0.15);
+  top: -100rpx;
+  right: -120rpx;
+}
+.bg-circle-2 {
+  width: 360rpx;
+  height: 360rpx;
+  background: rgba(160, 231, 248, 0.1);
+  bottom: 100rpx;
+  left: -100rpx;
+}
+
+.login-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 60rpx;
+  min-height: 100vh;
+}
+
+/* Logo */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 180rpx;
+  margin-bottom: 80rpx;
+}
+.logo-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 40rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 30rpx rgba(160, 231, 248, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+.logo-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 28rpx;
+}
+.app-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 4rpx;
+}
+.app-slogan {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 按钮 */
+.btn-section {
+  width: 100%;
+  margin-bottom: 60rpx;
+}
+.btn-wechat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 96rpx;
+  background: linear-gradient(135deg, #56CCF2, #2F80ED);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(47, 128, 237, 0.35);
+  margin-bottom: 28rpx;
+  letter-spacing: 2rpx;
+}
+.btn-wechat::after {
+  border: none;
+}
+.btn-account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 96rpx;
+  background: #fff;
+  color: #333;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 48rpx;
+  border: 2rpx solid #e8e8e8 !important;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+  letter-spacing: 2rpx;
+}
+.btn-account::after {
+  border: none;
+}
+.btn-icon {
+  margin-right: 14rpx;
+  font-size: 36rpx;
+}
+
+/* 协议 */
+.agreement-section {
+  position: fixed;
+  bottom: 60rpx;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.agreement-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.check-box {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ccc;
+  margin-right: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+.check-box.checked {
+  background: linear-gradient(135deg, #56CCF2, #2F80ED);
+  border-color: #2F80ED;
+}
+.check-mark {
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+.agreement-text {
+  font-size: 24rpx;
+  color: #999;
+}
+.agreement-link {
+  font-size: 24rpx;
+  color: #2F80ED;
+}

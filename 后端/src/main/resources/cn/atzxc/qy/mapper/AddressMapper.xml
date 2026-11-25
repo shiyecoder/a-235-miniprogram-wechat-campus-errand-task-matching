@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- AddressMapper.xml -->
+
+<mapper namespace="cn.atzxc.qy.mapper.AddressMapper">
+
+    <!--根据传递进来的地址ID，修改地址是否为默认-->
+    <update id="updateIsDefaultByAddress" parameterType="java.util.Map">
+        UPDATE address
+        SET is_default = #{isDefault}
+        WHERE address_id = #{addressId}
+    </update>
+
+    <select id="selectAddressList" resultType="cn.atzxc.qy.domain.Address">
+        select * from address
+    </select>
+
+</mapper>

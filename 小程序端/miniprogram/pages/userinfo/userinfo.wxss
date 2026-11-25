@@ -1,0 +1,107 @@
+/* pages/userInfo/userInfo.wxss */
+
+page {
+    background-color: #f3f3f3;
+}
+
+.edit_userInfo_wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.avatar {
+    /* margin-top: -80rpx; */
+    font-weight: inherit;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+  }
+.user_avatar_wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20rpx;
+}
+
+.user_avatar_wrap image {
+    border: 2rpx solid white;
+    width: 150rpx;
+    height: 150rpx;
+    border-radius: 100%;
+}
+
+.user_info_wrap {
+    flex: 6;
+    line-height: 100rpx;
+    margin: 20rpx 30rpx 30rpx 30rpx;
+    font-size: 26rpx;
+}
+
+.user_name_wrap {
+    background-color: #fff;
+    border-radius: 25rpx;
+}
+
+.user_name_wrap .user_name {
+    margin: 30rpx;
+    display: flex;
+}
+
+.user_name_wrap .user_name text {
+    flex: 1;
+    color: #615839;
+    font-size: 30rpx;
+}
+.user_sex text {
+    flex: 1;
+    color: #615839;
+    font-size: 30rpx;
+}
+
+.edit_user_info_wrap, .phone_wrap {
+    background-color: #fff;
+    border-radius: 25rpx;
+    margin-top: 20rpx;
+}
+
+.edit_user_info_wrap .user_birthday,
+.edit_user_info_wrap .user_sex,
+.edit_user_info_wrap .user_address,
+.phone_wrap .userId_wrap {
+    margin: 30rpx;
+    border-bottom: 1rpx solid #f5f5ed;
+}
+
+.edit_user_info_wrap .user_birthday text,
+.edit_user_info_wrap .user_sex text,
+.edit_user_info_wrap .user_address text,
+.phone_wrap .userId_wrap text {
+    color: #615839;
+    font-size: 30rpx;
+}
+/* .userId_wrap text {
+    flex: 1;
+    color: #615839;
+    font-size: 30rpx;
+    display: flex;
+} */
+.phone_wrap .user_telPhone {
+    margin: 30rpx;
+}
+
+.save_button {
+    flex: 1;
+    border-radius: 40rpx 40rpx 0 0;
+    background-color: #fff;
+}
+
+.save_button button {
+    margin-top: 15rpx;
+    width: 80%;
+    border-radius: 30rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+    background-color: #6dffff;
+    /* background-color: #fee05a; */
+}

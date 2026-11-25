@@ -1,0 +1,152 @@
+.level {
+  display: flex;
+  align-items: center;
+}
+
+
+/* 第一部分 个人信息显示 */
+.head-box {
+  background-color: #A0E7F8;
+  padding: 0 20rpx;
+}
+/* 1.1 头像样式 */
+.top_avatar {
+  width: 15%;
+  border-radius: 50%;
+  background-color: white;
+}
+/* 昵称和认证模块 */
+.head-right {
+  width: 85%;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.welcome {
+  display: flex;
+  flex-direction: column;
+  margin-left: 20rpx;
+  color: white;
+}
+/* 1.2 名称显示 未登录时，显示未登录 */
+.nickName {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+/* 1.3 手机号显示 */
+.phoneNum {
+  font-size: 22rpx;
+  margin-top: 5rpx;
+}
+/* 1.4 骑手认证样式 */
+.qishou_auth {
+  background-color: #19be6b;
+  color: white;
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  padding: 5rpx 20rpx;
+}
+
+/* 余额盒子 */
+.balance_box {
+  justify-content: space-between;
+  margin-top: 8%;
+  background-color: rgb(65, 64, 64);
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
+  padding: 20rpx;
+}
+/* 余额 文字 样式 */
+.money {
+  font-size: 30rpx;
+  color: rgb(248, 201, 70);
+}
+/* 余额 金额 样式 */
+.money-text {
+  padding-left: 20rpx;
+}
+/* 提示信息 */
+.balance_text {
+  padding-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(248, 212, 112, 0.479);
+}
+/* 查看详情按钮 */
+.share-btn {
+  background-color: rgb(248, 201, 70);
+  color: rgb(54, 54, 54);
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  padding: 5rpx 15rpx 8rpx 15rpx;
+}
+
+/* 第二部分 */
+
+/* 所在学校样式 */
+.universityCurrent {
+  margin: 0 20rpx;
+  padding: 30rpx 20rpx;
+  font-size: 30rpx;
+  color: gray;
+  justify-content: space-around;
+  border-bottom-left-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
+  background-color: white;
+}
+/* 第三部分 菜单按钮*/
+
+/* 菜单整体 */
+.menu_box {
+  margin: 20rpx;
+  background-color: white;
+  box-shadow: 0 0 5rpx 5rpx #f1f1f1;
+  padding: 30rpx 20rpx;
+  border-radius: 20rpx;
+  margin-bottom: 0px;
+}
+/* 3.1 每一项的样式 */
+.menu_list {
+  flex: 1;
+  text-align: center;
+  color: gray;
+}
+/* 3.2 每一项的图片样式 */
+.menu_img {
+  width: 50%;
+}
+
+/* 第四部分 */
+/* 4.1 整体样式 */
+.info-box {
+  background-color: white;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 0 20rpx;
+  margin-bottom: 0px;
+}
+/* 4.2 每一行的 整体样式 */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 10rpx;
+  font-size: 30rpx;
+  font-weight: inherit;
+  background-color: rgba(0, 0, 0, 0);
+  border-bottom: 1rpx solid #f1f1f1;
+}
+.text {
+  margin-left: 15rpx;
+  color: #636262;
+}
+.left {
+  width: 90%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  color: rgb(59, 59, 59);
+}
+/* 右边点击详情 */
+.right {
+  width: 10%;
+  text-align: right;
+  color: rgb(148, 147, 147);
+}

@@ -1,0 +1,346 @@
+/* ====== 顶部导航栏 ====== */
+.university_navigation {
+  background-color: #fff;
+  border-bottom: 10px solid #fff;
+}
+.university_choose {
+  margin-left: 20rpx;
+  text-align: center;
+  border-radius: 50px;
+  font-weight: normal;
+}
+#btn {
+  border: 3rpx solid #cacaca;
+  background-color: white;
+  margin-bottom: 4px;
+  margin-top: 10rpx;
+  height: 35px;
+  line-height: 35px;
+  font-size: 13px;
+}
+.navigation_choose {
+  background-color: #fff;
+  display: flex;
+}
+.module {
+  flex: 0 0 auto;
+  color: #000;
+  padding: 3px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0px;
+  font-weight: normal;
+}
+.module.active {
+  color: #007AFF;
+  border-bottom: 2rpx solid #007AFF;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background-color: #f6f6f6;
+}
+
+/* ====== 通用 ====== */
+.tab-content {
+  padding: 16rpx 20rpx;
+}
+.empty-tip {
+  text-align: center;
+  color: #ccc;
+  font-size: 28rpx;
+  padding: 100rpx 0;
+}
+
+/* ====== 我的校园 - 校园互助卡片 ====== */
+.help-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.06);
+}
+.help-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.help-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+.help-user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.help-username {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+.help-time {
+  font-size: 22rpx;
+  color: #aaa;
+  margin-top: 4rpx;
+}
+.help-category-tag {
+  font-size: 22rpx;
+  color: #007AFF;
+  background: #e6f2ff;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+.help-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.help-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.help-image {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+.help-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+.help-price {
+  font-size: 30rpx;
+  color: #ff4d4f;
+  font-weight: 600;
+}
+
+/* ====== 发布动态 ====== */
+.publish-page {
+  padding: 20rpx 0;
+}
+.publish-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+  padding-left: 10rpx;
+}
+.publish-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.publish-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 28rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.06);
+}
+.publish-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+.publish-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+.publish-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: auto;
+}
+
+/* ====== 校园任务卡片 ====== */
+.task-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.06);
+}
+.task-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.task-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 14rpx;
+}
+.task-user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.task-username {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+.task-time {
+  font-size: 22rpx;
+  color: #aaa;
+  margin-top: 2rpx;
+}
+.task-category-tag {
+  font-size: 22rpx;
+  color: #ff9500;
+  background: #fff7e6;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+.task-body {
+  margin-bottom: 14rpx;
+}
+.task-row {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+.task-label {
+  color: #999;
+}
+.task-address-box {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 14rpx;
+}
+.task-address-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.task-address-row:last-child {
+  margin-bottom: 0;
+}
+.addr-dot {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  font-size: 20rpx;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+.addr-dot-start {
+  background: #1cd304;
+}
+.addr-dot-end {
+  background: #007AFF;
+}
+.task-address-text {
+  font-size: 24rpx;
+  color: #555;
+  flex: 1;
+}
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-price {
+  font-size: 32rpx;
+  color: #ff4d4f;
+  font-weight: 600;
+}
+.task-status {
+  font-size: 24rpx;
+  color: #007AFF;
+  background: #e6f2ff;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* ====== 我的周边 - 高校卡片 ====== */
+.college-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.06);
+}
+.college-header {
+  display: flex;
+  align-items: center;
+}
+.college-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.college-icon-default {
+  background: #e6f2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+.college-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.college-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+.college-date {
+  font-size: 22rpx;
+  color: #aaa;
+  margin-top: 4rpx;
+}
+.college-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+.status-active {
+  color: #52c41a;
+  background: #f6ffed;
+}
+.status-inactive {
+  color: #999;
+  background: #f5f5f5;
+}
+.college-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 14rpx;
+  line-height: 1.6;
+}
+.surround-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #ccc;
+  padding: 30rpx 0 20rpx;
+}

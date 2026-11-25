@@ -1,0 +1,51 @@
+/* pages/editNickName/editNickName.wxss */
+
+page {
+    background-color: #f5f5ed;
+}
+
+.edit_nickName_wrap {
+    height: 100vh;
+}
+
+.edit_nickName_wrap .edit_nickName {
+    height: 120rpx;
+}
+
+.edit_nickName_wrap .edit_nickName input {
+    font-size: 24rpx;
+    padding-left: 20rpx;
+    margin: 50rpx 50rpx 0rpx 50rpx;
+    border-radius: 20rpx;
+    height: 100rpx;
+    background-color: #fff;
+}
+
+.edit_nickName_wrap .str_count_wrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.edit_nickName_wrap .str_count_wrap .str_count {
+    margin-right: 50rpx;
+    font-size: 24rpx;
+    color: #666;
+}
+
+.edit_nickName_wrap .tip {
+    margin: 20rpx 50rpx 20rpx 50rpx;
+    font-size: 24rpx;
+    color: #666;
+}
+
+.edit_nickName_wrap .save_button button {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 120rpx;
+    font-weight: 500;
+    font-size: 28rpx;
+    width: 260rpx;
+    border-radius: 30rpx;
+    background-color: #fee05a;
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="balance-header">
+    <text class="balance-label">当前余额</text>
+    <text class="balance-val">¥ {{balance}}</text>
+  </view>
+
+  <view class="record-list" wx:if="{{records.length > 0}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="recordId">
+      <view class="record-left">
+        <view class="record-icon {{item.direction === 1 ? 'income' : 'outcome'}}">
+          {{item.direction === 1 ? '+' : '-'}}
+        </view>
+        <view class="record-info">
+          <text class="record-type">{{item.type}}</text>
+          <text class="record-remark">{{item.remark}}</text>
+          <text class="record-time">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="record-right">
+        <text class="record-amount {{item.direction === 1 ? 'income' : 'outcome'}}">
+          {{item.direction === 1 ? '+' : '-'}}¥{{item.amount}}
+        </text>
+        <text class="record-balance">余额 ¥{{item.balanceAfter}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>
+    <text>暂无余额变动记录</text>
+  </view>
+</view>

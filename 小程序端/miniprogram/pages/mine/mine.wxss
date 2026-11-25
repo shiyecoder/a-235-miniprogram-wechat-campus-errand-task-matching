@@ -1,0 +1,186 @@
+Page{
+  background-color: #f5f5f5;
+}
+.head {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+.top-box {
+  position: relative;
+  z-index: -1;
+  background-color: #A0E7F8;
+  padding: 10rpx 20rpx;
+  height: 300rpx;
+}
+.userinfo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.arrow {
+color: #f1f1f1;
+font-size: 26rpx;
+}
+
+.level {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.tip {
+  font-size: 24rpx;
+  color: gray;
+  margin: 10rpx;
+}
+.row {
+  border-bottom: 1rpx solid #f4f4f5;
+  padding: 25rpx 5rpx;
+}
+
+.left {
+  font-size: 30rpx;
+  color: #303133;
+}
+
+
+.account {
+  margin-left: 10rpx;
+  font-size: 32rpx;
+  color: #303133;
+}
+
+.box {
+  /* border-top-left-radius: 50rpx;
+  border-top-right-radius: 50rpx; */
+  background-color: white;
+  /* margin-top: -70rpx; */
+  padding: 20rpx;
+  margin-top: 10rpx;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin: 20rpx 10rpx;
+}
+
+
+
+/* 菜单栏 */
+.nav-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 30rpx;
+  border-bottom: 1rpx solid #f4f4f5;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  border-left: 1rpx solid #f4f4f5;
+  padding: 10rpx 0;
+}
+
+.nav:first-child {
+  border-left: 1rpx solid transparent;
+}
+
+.gray {
+  margin-top: 15rpx;
+  font-size: 30rpx;
+  color: #82848a;
+}
+.read {
+  background-color: #f1f1f1;
+  padding: 2rpx 15rpx;
+  border-radius: 50rpx;
+}
+
+.money {
+font-size: 30rpx;
+color: rgb(0, 0, 0);
+}
+.money-text {
+padding-left: 20rpx;
+}
+.balance_text {
+padding-top: 10rpx;
+font-size: 24rpx;
+color: rgba(0, 0, 0, 0.479);
+}
+.share-btn {
+background-color: rgb(0, 217, 255);
+color: rgb(255, 255, 255);
+border-radius: 50rpx;
+font-size: 26rpx;
+padding: 5rpx 15rpx 8rpx 15rpx;
+}
+
+/* 1.4 骑手认证样式 */
+.qishou_auth {
+  background-color: #19be6b;
+  color: white;
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  padding: 5rpx 20rpx;
+}
+/* 余额盒子 */
+.balance_box {
+  justify-content: space-between;
+  margin-top: 8%;
+  background-color: rgb(65, 64, 64);
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
+  padding: 20rpx;
+  margin-top: -170rpx;
+}
+/* 余额 文字 样式 */
+.money {
+  font-size: 30rpx;
+  color: rgb(248, 201, 70);
+}
+/* 余额 金额 样式 */
+.money-text {
+  padding-left: 20rpx;
+}
+/* 提示信息 */
+.balance_text {
+  padding-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(248, 212, 112, 0.479);
+}
+/* 查看详情按钮 */
+.share-btn {
+  background-color: rgb(248, 201, 70);
+  color: rgb(54, 54, 54);
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  padding: 5rpx 15rpx 8rpx 15rpx;
+}
+
+/* 第二部分 */
+
+/* 所在学校样式 */
+.universityCurrent {
+  /* margin: 0 20rpx; */
+  padding: 30rpx 20rpx;
+  font-size: 30rpx;
+  color: gray;
+  justify-content: space-around;
+  border-bottom-left-radius: 20rpx;
+  border-bottom-right-radius: 20rpx;
+  background-color: white;
+}
+/* 右边点击详情 */
+.right {
+  width: 10%;
+  text-align: right;
+  color: rgb(148, 147, 147);
+}

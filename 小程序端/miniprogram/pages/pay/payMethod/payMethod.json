@@ -1,0 +1,9 @@
+{
+  "backgroundTextStyle": "light",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTitleText": "支付",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "pay-dialog": "/components/payDialog/payDialog"
+  }
+}

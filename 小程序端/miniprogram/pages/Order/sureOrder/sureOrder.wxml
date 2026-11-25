@@ -1,0 +1,112 @@
+<!-- *************第一部分，基础信息************* -->
+<view class="riderAuth firstMode">
+  <view class="detailCommon">
+      <text>姓名<text style="color: rgb(235, 151, 151);">*</text></text>
+      <input disabled='{{!isUpdate}}' style="text-align: right;" placeholder="输入真实姓名"  class="right-align-input" value="{{nickName}}" bindblur="nameInput"/>
+  </view>
+  <view class="detailCommon">
+      <text>手机号码<text style="color: rgb(235, 151, 151);">*</text></text>
+      <input disabled='{{!isUpdate}}' type="number" style="text-align: right;" placeholder="输入手机号码" class="right-align-input" value="{{phone}}" bindblur="phoneInput"/>
+  </view>
+
+</view>
+<!-- *************第二部分，学生证认证信息************* -->
+<view class="riderAuth firstMode">
+   <view class="detailCommon" style="font-weight: bold;">
+    <view>学生证信息 
+      <!-- <text style="font-weight: normal;" bind:tap="tishiInfo" data-id="1">☀</text> -->
+      <image style="width: 30rpx;height: 30rpx;" src="../../../images/common/tishi.png" bind:tap="tishiInfo" data-id="1"></image>
+    </view>
+  </view>
+ 
+  <view class="detailCommon">
+      <text>学生证号<text style="color: rgb(235, 151, 151);">*</text></text>
+      <input disabled='{{!isUpdate}}' style="text-align: right;" placeholder="输入学生证号" class="right-align-input"  value="{{stuNumber}}" bindblur="stuNumberInput"/>
+  </view>
+  <view class="detailCommon">
+      <text style="display:flex;align-items: center;">学生证封面<text style="color: rgb(235, 151, 151);">*</text></text>
+      <!-- <view>
+        <button class="upload-button" bindtap="chooseImage">+</button>
+      </view> -->
+      <!-- 在 WXML 中根据是否有图片路径来渲染按钮或者显示图片 -->
+      <view wx:if="{{!stuImageUrl[0]}}">
+          <view class="upload-button" bindtap="chooseAndUploadFile" data-index="1" data-tag="stu">+</view>
+      </view>
+      <view wx:else>
+          <image style="height: 70px;width: 70px;" src="{{stuImageUrl[0]}}" bind:tap="previewImage" mode="aspectFill" data-src='{{stuImageUrl[0]}}'></image>
+      </view>
+
+  </view>
+
+  <view class="detailCommon">
+      <text style="display:flex;align-items: center;">学生证首页<text style="color: rgb(235, 151, 151);">*</text></text>
+      <!-- <view>
+        <button class="upload-button" bindtap="chooseAndUploadFile">+</button>
+      </view> -->
+            <!-- 在 WXML 中根据是否有图片路径来渲染按钮或者显示图片 -->
+      <view wx:if="{{!stuImageUrl[1]}}">
+        <view class="upload-button" bindtap="chooseAndUploadFile" data-index="2" data-tag="stu">+</view>
+      </view>
+      <view wx:else>
+        <image style="height: 70px;width: 70px;" src="{{stuImageUrl[1]}}" bind:tap="previewImage" mode="aspectFill" data-src='{{stuImageUrl[1]}}'></image>
+      </view>
+  </view>
+
+</view>
+<!-- *************第三部分，身份认证信息************* -->
+<view class="riderAuth firstMode">
+  <view class="detailCommon" style="font-weight: bold;">
+    <view>身份证信息 
+      <!-- <text style="font-weight: normal;" bind:tap="tishiInfo" data-id="2">☀</text> -->
+      <image style="width: 30rpx;height: 30rpx;" src="../../../images/common/tishi.png" bind:tap="tishiInfo" data-id="2"></image>
+    </view>
+  </view>
+  <view class="detailCommon">
+      <text>身份证号<text style="color: rgb(235, 151, 151);">*</text></text>
+      <input disabled='{{!isUpdate}}' style="text-align: right;" placeholder="输入身份证号" class="right-align-input" value="{{cardNumber}}" bindblur="cardNumberInput"/>
+  </view>
+  <view class="detailCommon">
+      <text style="display:flex;align-items: center;">身份证正面<text style="color: rgb(235, 151, 151);">*</text></text>
+      <!-- <view>
+        <button class="upload-button" bindtap="chooseImage">+</button>
+      </view> -->
+      <!-- 在 WXML 中根据是否有图片路径来渲染按钮或者显示图片 -->
+      <view wx:if="{{!cardImageUrl[0]}}">
+        <view class="upload-button" bindtap="chooseAndUploadFile" data-index="1" data-tag="card">+</view>
+      </view>
+      <view wx:else>
+        <image style="height: 70px;width: 70px;" src="{{cardImageUrl[0]}}" bind:tap="previewImage" mode="aspectFill" data-src='{{cardImageUrl[0]}}'></image>
+      </view>
+  </view>
+
+  <view class="detailCommon">
+      <text style="display:flex;align-items: center;">身份证反面<text style="color: rgb(235, 151, 151);">*</text></text>
+      <!-- 在 WXML 中根据是否有图片路径来渲染按钮或者显示图片 -->
+      <view wx:if="{{!cardImageUrl[1]}}">
+        <view class="upload-button" bindtap="chooseAndUploadFile" data-index="2" data-tag="card">+</view>
+      </view>
+      <view wx:else>
+        <image style="height: 70px;width: 70px;" src="{{cardImageUrl[1]}}" bind:tap="previewImage" mode="aspectFill" data-src='{{cardImageUrl[1]}}'></image>
+      </view>
+  </view>
+</view>
+<!-- 协议样式 -->
+<view class="detailCommon">
+<view style="display: flex; justify-content: start; align-items: center;">
+  <radio value="agree" checked="{{isChecked}}" style="margin-right: 5px;" bindtap="toggleCheckbox"></radio>
+  <text>我同意协议<text style="color: blue; text-decoration: underline;">《轻跑校园骑手认证协议》</text></text>
+</view></view>
+
+<!-- *************第四部分，用户提交审核按钮************* -->
+<view style="margin-bottom:100px"> </view>
+<view class="bottom-menu">
+    <button wx:if="{{authStatus === '未认证'}}" bind:tap="submit" style="width:100%;color:rgb(255, 255, 255);background-color: #36c4e7;">提交审核</button>
+
+    <button wx:if="{{authStatus === '审核中'}}" disabled="true" style="width:100%;color:rgb(255, 255, 255);background-color: #a8a8a8;">{{authStatus}}</button>
+
+    <button wx:if="{{authStatus === '审核失败'}}" bind:tap="resubmit" style="width:100%;color:rgb(255, 255, 255);background-color: #36c4e7;">{{authStatus}}重新提交</button>
+
+    <button wx:if="{{authStatus === '已认证'}}" style="width:100%;color:rgb(255, 255, 255);background-color: #36c4e7;">已认证</button>
+</view>
+
+

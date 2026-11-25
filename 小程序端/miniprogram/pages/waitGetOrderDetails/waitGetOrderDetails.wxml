@@ -1,0 +1,132 @@
+<!--	我的订单 - 等待收货 - 点击指定订单（我作为用户下单，订单的详情）-->
+
+<!-- 第一部分 骑手信息 私信 电话 -->
+<view class="OperaPeople">骑手信息</view>
+<view class="taskDemand">
+  <!-- 第三部分 第一行 头像、下单时间  -->
+  <view class="order-header">
+      <view class="order-title">
+        <!-- 头像 -->
+        <image class="taskUserAva" src="{{order.courierAvatar}}"></image>
+        <view class="text-container">
+          <text style="margin-left: 15rpx;">{{order.courierUsername}}</text>
+        </view>
+      </view>
+    <text class="order-time">接单时间：{{order.orderCreateTime}}</text>
+  </view>
+  <view wx:if="{{order.courierPhoneNumber !=''}}" data-contact="{{ order.courierPhoneNumber }}" catchtap='makeCall'>
+  联系骑手：{{ order.courierPhoneNumber }} 
+  <text style="color: coral;">点击拨打</text>
+  </view>
+  <view wx:else>联系骑手：{{ order.courierPhoneNumber }}</view>
+
+  <view style="margin:10rpx;"></view>
+
+    <view class="order-footer">
+            <text class="order-price">{{order.orderStatus}}</text>
+            <!-- 右边的私信和电话 -->
+            <view class="order-footer-right">
+              <!-- 私信 -->
+              <view class="opearOrder">
+                <view class="order-button" style="margin-right: 10px;"bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                  <image src="../../images/order/sixin.png"
+                  style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+              </view>
+              <!-- 电话 -->
+              <view class="opearOrder">
+                <view class="order-button" bind:tap="showModal"
+                bind:tap="navigateToTaskDetails">
+                <!-- 电话 -->
+                <image src="../../images/order/phone.png" style="width: 60rpx;height: 60rpx;border-radius: 50%;" bind:tap="testFun"></image>
+                </view>
+            </view>
+          </view>
+    </view>
+</view>
+<!-- 第二部分 任务描述 分为取快递|帮忙打印|购买东西|其他 -->
+<view class="OperaPeople">详细信息</view>
+<view class="taskDetails">
+  <!-- 任务价格  -->
+  <view class="taskPrice">
+    <text style="font-weight: bold;" >单价：</text>
+    <text style="color: red;font-weight: bold;">￥{{order.orderReward}}</text>
+  </view>
+  <!-- 物品信息 -->
+  <view class="productInfo">
+    <view><text style="font-weight: bold;">订单编号：</text>{{order.orderCode}}</view>
+    <!-- <view><text style="font-weight: bold;">任务编号：</text>{{order.orderReward}}</view> -->
+    <view><text style="font-weight: bold;">性别要求：</text>{{order.taskSexDemand}}</view>
+    <view><text style="font-weight: bold;">物品个数：</text>{{order.taskGoodsNum}}个</view>
+    <view><text style="font-weight: bold;">物品体积：</text>{{order.taskSize}}</view>
+  </view>
+  <!-- 任务备注 -->
+  <view class="taskDesc">
+    <text style="font-weight: bold;">备注:
+        </text>
+    <text>{{order.taskDescription}}</text>
+  </view>
+</view>
+<!-- 第三部分 任务要求，包含详细地址，姓名，手机号，送出时间，送到时间 -->
+<!-- <view class="OperaPeople">发起人</view> -->
+<!-- style="margin-bottom: 50px;"为了适应悬浮按钮设置 -->
+<view class="taskDemand" style="margin-bottom: 50px;">
+   <!-- 信息栏 左右两部分 地址、姓名、手机号 - 箭头 -->
+   <view class="taskFirstInfo">
+    <view class="taskInfo"  bind:tap="selectOrderIngByOpenId">
+          <!-- 第一行 头像、下单时间  -->
+          <!-- <view class="order-header">
+              <view class="order-title">
+                <image class="taskUserAva" src="https://636c-cloud1-7g01br1f58442f50-1323588102.tcb.qcloud.la/DefaultAvatar.jpg?sign=459f19eaefc378ce98418404061d8480&t=1704894632"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">取快递</text>
+                </view>
+              </view>
+            <text class="order-time">下单时间：2023年12月6日 11:56:30</text>
+          </view> -->
+            <!-- 出发地址 -->
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle">起</view>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{order.orderAddressHomeUniversity}}-{{order.orderAddressHomeCampus}}-{{order.orderAddressHomeDetail}}</text>
+            </view>
+            <!-- 收货地址 -->
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <view class="inner-circle" style="background-color: #007AFF;">终</view>
+              </view>
+              <text class="taskLocation" style="color:#007AFF;">{{order.orderAddressGoUniversity}}-{{order.orderAddressGoCampus}}-{{order.orderAddressGoDetail}}</text>
+            </view>
+        <view class="taskUserInfo">
+          <!-- 是任务的时候，还没有接单，不能查看，当变成订单的时候，可以查看 -->
+          <text>收货姓名：{{order.orderAddressGoRecipientName}}，手机号：{{order.orderAddressGoPhoneNumber}}</text> 
+        </view>
+      </view>
+   </view>
+    <!-- <view class="taskTimeInfo">
+        <text class="taskDepartTime">送出时间</text>
+        <view id="taskArriveTime" style="width: 30%;" bind:tap="showModal">88分钟内送达</view>
+    </view> -->
+</view>
+
+<view class="floating-buttons" wx:if="{{order.orderStatus === '已送达'}}">
+  <view class="floatButton" bind:tap="handleButtonClick" data-index="1">确认收货</view>
+  <view class="floatButton" bind:tap="handleButtonClick" data-index="3">申请售后</view>
+</view>
+<view class="floating-buttons" wx:if="{{order.orderStatus === '待收货'}}">
+  <view class="floatButton" bind:tap="handleButtonClick" data-index="2">取消订单</view>
+</view>
+<view class="floating-buttons" wx:if="{{order.orderStatus === '已完成'}}">
+
+  <view class="floatButton" bind:tap="handleButtonClick" data-index="3">申请售后</view>
+</view>
+
+
+
+<!-- 按钮操作，我已送达、取消订单、联系用户 -->
+<!-- <view class="orderOperation">
+  <button id="orderButton" type="primary" style="margin-right: 10px;background-color: #36c4e7;">确认收货</button>
+  <button id="orderButton" style="padding-left: 10px;border: 3rpx solid #a8a7a7; " plain="ture">取消订单</button>
+</view> -->

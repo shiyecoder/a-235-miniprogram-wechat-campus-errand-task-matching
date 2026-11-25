@@ -1,0 +1,160 @@
+/* 发布任务 */
+.publishTask {
+    margin: 10px;
+    background-color: #ffffff;
+    /* background-color: #ffffff; */
+    margin-top: 0rpx;
+    /* margin-bottom: 10px; */
+    padding: 15px;
+    border-radius: 30rpx;
+    /* box-shadow: 0 0 10rpx rgba(183, 255, 255, 0.733); */
+    /* 水平偏移量, 垂直偏移量, 模糊半径, 阴影颜色 */
+  }
+  
+  #custom-button {
+    /* 可以添加按钮的其他样式，比如背景色、字体颜色等 */
+    /* padding: 10px;  */
+    margin-left: 10px;
+    margin-right: 10px;
+    border: 1px solid #ccc; /* 可以添加边框来更好地显示 */
+    border-radius: 15px;
+    font-weight: normal;
+    font-size: 30rpx;
+  }
+  /* 图片选择区域 */
+  .imageButton{
+    /* border: 3rpx solid #cacaca;  */
+    display: flex;
+    margin-top: 20rpx;
+    margin-left: 10px;
+  }
+  /* 图片选择控件 */
+  .imageChoose{
+    /* background-color: aqua;flex-wrap: nowrap;  */
+    display: flex;
+    /* justify-content: space-start; */
+    align-items: center;
+    border: 3rpx solid #cacaca;
+    border-radius: 15px;
+    justify-content: center;
+  }
+  
+  
+  /* 发起人与接单人 */
+  .OperaPeople{
+    margin: 10px;
+    padding-left: 15px;
+    font-weight: bold;
+  }
+  
+  
+  /* 每一项地址的样式 */
+  .address_item{
+    margin: 10rpx auto;
+  }
+  
+  .address_item .title {
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    /* background: #e2e2e2; */
+    border-bottom: 1rpx solid #eeeeee;
+    display: flex;
+    justify-content: space-between;
+    /* align-items: center; */
+  }
+  
+  .GetAddress {
+    width: 630rpx;
+    height: 80rpx;
+    padding-left: 20rpx;
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: center;
+  }
+  
+  .GetAddressIcon {
+    width: 50rpx;
+    height: 60rpx;
+    /* text-align: center; */
+  
+  }
+  .GetAddressIcon image{
+    width: 40rpx;
+    height: 40rpx;
+    margin: 10rpx auto;
+  }
+  .imageIcon{
+    width: 60rpx;
+    height: 60rpx;
+    /* margin: 10rpx auto; */
+  }
+  .titleAddress{
+    display: flex;
+    justify-content: space-between;
+  
+  }
+  .address_item .detail {
+    margin: 10rpx auto;
+    font-size: 25rpx;
+    line-height: 40rpx;
+    font-size: 30rpx;
+    height: 500rpx;
+    transition: height 1s;
+    -moz-transition: height 1s;
+    /* Firefox 4 */
+    -webkit-transition: height 1s;
+    /* Safari and Chrome */
+    -o-transition: height 1s;
+    /* Opera */
+    overflow: hidden;
+  }
+  /* 取货地址，送货地址 下面详细信息的公共样式 */
+  .detailCommon{
+    border-bottom: 1rpx solid #eeeeee;
+    display: flex;
+    padding: 15rpx;
+    padding-left: 50rpx;
+    padding-right: 50rpx;
+    justify-content: space-between;
+  }
+  /* 地址选择中的详细信息 */
+  .right-align-input::placeholder {
+    text-align: right; /* 设置提示信息右对齐 */
+  }
+  
+  
+  /* 最下面的一部分 */
+  /* 最外层框架 */
+  .bottom-menu {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    width: 100%;
+    height: 100rpx; /* 调整根据实际需求的高度 */
+    background-color: #ffffff; /* 设置背景颜色，可根据实际需求更改 */
+    align-items: center; /* 垂直方向居中 */
+    border-top: 1px solid rgb(197, 187, 187);
+    border-bottom: 23rpx solid white;
+  }
+  .left-content{
+    margin-left: 20px;
+  }
+  .right-content{
+    /* display: flex; */
+    /* justify-content: flex-end; */
+    right: 0;
+    position: fixed;
+    margin-right: 10px;
+    
+  }
+  .left-text {
+    margin-right: 10px; /* 调整文本之间的间距 */
+  }
+  .right-button {
+    flex: 1;
+    margin-left: 10px; /* 调整按钮之间的间距 */
+    /* height: 40rpx; 设置按钮的高度 */
+  }
+  
+  

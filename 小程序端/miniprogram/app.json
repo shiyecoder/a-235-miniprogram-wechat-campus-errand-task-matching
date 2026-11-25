@@ -1,0 +1,120 @@
+{
+  "pages": [    
+    
+
+    "pages/mine/mine",
+
+    "pages/home/home",     "pages/test01/test01",
+
+    "pages/functionalColumns/publishTaskDelivery/publishTaskDelivery",
+    "pages/functionalColumns/publishTaskSend/publishTaskSend",
+    "pages/functionalColumns/publishTaskPrint/publishTaskPrint",
+    "pages/functionalColumns/publishTaskShopping/publishTaskShopping",    
+    "pages/functionalColumns/publishTaskRun/publishTaskRun",
+    "pages/functionalColumns/publishTaskReSell/publishTaskReSell",
+    "pages/functionalColumns/publishTaskLostFound/publishTaskLostFound",
+    "pages/functionalColumns/publishTaskAllHelp/publishTaskAllHelp",
+    
+    
+    "pages/allSquare/allSquare",
+    "pages/searchPage/searchPage",
+    "pages/allSquare/details/details",
+    "pages/allSquare/userdetails/userdetails",
+    
+    
+    "pages/campusCircle/campusCircle",
+
+    "pages/myOrder/myOrder",  
+    "pages/myOrder/orderDetails/orderDetails",
+    "pages/Order/sureOrder/sureOrder",     
+    "pages/waitGetOrderDetails/waitGetOrderDetails",
+    "pages/orderDetails/orderDetails",
+    
+    "pages/tasksRoom/tasksRoom",
+    "pages/taskDetails/taskDetails",
+    "pages/myTasksRoom/myTasksRoom",
+    "pages/myTasksRoom/MyTaskDetails/MyTaskDetails",
+    "pages/myStudentHelpRoom/myStudentHelpRoom",
+    "pages/myStudentHelpRoom/myStudenHelpDetails/MyTaskDetails",
+    
+    "pages/index/index",
+    "pages/balancePage/home/home",
+    "pages/balancePage/recharge/recharge",
+    "pages/balancePage/tixian/tixian",
+    "pages/balancePage/records/records",
+    "pages/payPassword/setPassword/setPassword",
+
+    "pages/UserLogin/LoginChoose/LoginChoose",
+    "pages/UserLogin/RegisteredLogin/RegisteredLogin",
+    "pages/userinfo/userinfo",
+    "pages/userinfo/editNickName/editNickName",
+    "pages/userinfo/editPhone/editPhone",
+
+    "pages/addressManage/addressManageHome/addressManageHome",
+    "pages/addressManage/addressAddEdit/addressAddEdit",
+    "pages/addressManage/addressEditItem/addressEditItem",
+    "pages/addressManage/addressChoose/addressChoose",
+    
+    "pages/rider/riderAuth/riderAuth",
+    "pages/pay/payMethod/payMethod",
+
+
+  
+    "pages/universitySelect/universitySelect",
+    
+    
+    "pages/logs/logs",
+    "pages/publish/publish",
+    "pages/message/message"
+
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#A0E7F8",
+    "navigationBarTitleText": "校园跑腿任务智能匹配系统",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-selected.png"
+      },
+      {
+        "pagePath": "pages/tasksRoom/tasksRoom",
+        "text": "任务大厅",
+        "iconPath": "images/tabbar/taskRoom.png",
+        "selectedIconPath": "images/tabbar/taskRoom-selected.png"
+      },
+      {
+        "pagePath": "pages/campusCircle/campusCircle",
+        "text": "校园圈",
+        "iconPath": "images/tabbar/circle.png",
+        "selectedIconPath": "images/tabbar/circle-selected.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/me.png",
+        "selectedIconPath": "images/tabbar/mine-selected.png"
+      }
+    ],
+    "color": "#000000",
+    "selectedColor": "#00bfff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+    "desc": "您的位置信息将用于小程序获取位置定位"
+    }
+  }
+  
+  
+}

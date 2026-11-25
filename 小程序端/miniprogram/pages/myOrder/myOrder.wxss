@@ -1,0 +1,229 @@
+/* pages/myOrder/myOrder.wxss */
+
+/* 第一部分 导航栏部分 */
+.navigation_choose{
+  margin-top: 10rpx;
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center; /* 垂直居中，如果需要的话 */
+}
+/* 导航栏的四个模块 综合设置 */
+.module{
+  /* flex: 0 0 auto; */
+  color: rgb(0, 0, 0); /* 设置文字颜色为黑色 */
+  padding: 3px;
+  /* border-top: 50px; */
+  background-color: rgb(255, 255, 255);
+  /* display: flex;  */
+  /* 将 .module 设置为弹性容器 */
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  border-radius: 0px;
+  font-weight: normal;
+}
+/* 当前 模块的标题设置 */
+.module.active {
+  /* 激活状态下的按钮样式，可以根据需要修改颜色等 */
+  color: #007AFF;
+  border-bottom: 2rpx solid #007AFF;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background-color: #f6f6f6;
+}
+
+/* 第二部分 订单列表 */
+.taskArea_list{
+  padding: 5px;
+  padding-bottom: 0px;
+  margin: 15rpx;
+  margin-top: 60rpx;
+}
+.show_publish_order {
+  width: 100%;
+  border-radius: 8px;
+}
+/* 接单区标题 */
+.order-item {
+  background-color: #ffffff;
+  /* background-color: #ffffff; */
+  margin-top: 20rpx;
+  /* margin-bottom: 10px; */
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2);
+
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.order-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+.taskUserAva{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+/* 任务名称 */
+.text-container {
+  display: flex;
+  flex-direction: column;
+}
+/* 身份信息 */
+.text-container text {
+  margin-left: 5px; /* 为了增加行内文字之间的间距 */
+}
+.order-time {
+  font-size: 12px;
+  color: #999;
+}
+.order-description {
+  background-color: rgba(239, 252, 252, 0.993);
+  padding: 15rpx;
+  border-radius: 10rpx;
+  /* border: 1px solid rgb(36, 255, 255); */
+  font-size: 14px;
+  color: rgb(0, 0, 0);
+  margin-bottom: 10px;
+}
+/* ------------- */
+/* 起始 - 终点 */
+.taskFirstInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e2e2;
+}
+.taskAddress {
+  font-size: 35rpx;
+  color: rgb(204, 4, 4);
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: flex-start; /* 左对齐 */
+  position: relative;
+
+}
+.rounded-circle {
+  width: 30px; /* 圆形的直径，可根据需要调整 */
+  height: 30px; /* 圆形的直径，可根据需要调整 */
+  border-radius: 50%; /* 使元素变成圆形 */
+  overflow: hidden; /* 隐藏圆形外部溢出的部分 */
+  /* display: flex; */
+}
+.inner-circle {
+  width: 100%; /* 宽度充满圆形 */
+  height: 100%; /* 高度充满圆形 */
+  /* 设置背景颜色 */
+  background-color: #42f593; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(250, 250, 250); /* 文字颜色 */
+  font-size: 12px; /* 文字大小 */
+}
+.taskLocation{
+  /* flex:14; */
+  font-size: 14px;
+  margin-left: 20rpx;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.order-footer-right {
+  display: flex;
+  flex:3;
+  justify-content: space-between;
+  /* 右对齐 */
+  justify-content: flex-end; 
+  
+  /* align-items: center; */
+}
+.opearOrder{
+  width: 100rpx; /* 圆形的直径，可根据需要调整 */
+  height: 100rpx; /* 圆形的直径，可根据需要调整 */
+  border-radius: 50%; /* 使元素变成圆形 */ 
+  /* 隐藏圆形外部溢出的部分 */
+  /* overflow: hidden; */
+  /* flex:1; */
+  /* margin: 0 5px; 间距，可根据需要调整 */
+  margin-left: 10px;
+  background-color: #A0E7F8;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2);
+}
+.order-price {
+  flex: 2;
+  font-size: 14px;
+  color: rgb(255, 4, 4);
+}
+.order-button{
+  padding: 0%;
+  background-color: #A0E7F8;
+  color: white;
+  margin-right: 0%;
+  border-radius: 50%;
+  cursor: pointer;
+  text-align: center;
+  /* 宽度充满圆形 */
+  width: 100%; 
+  /* 高度充满圆形 */
+  height: 100%; 
+  align-items: center;
+  justify-content: center;
+  color: rgb(250, 250, 250); /* 文字颜色 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 已经完成 的 订单的 样式 */
+.taskCategories {
+  padding: 10rpx;
+  font-size: 12px;
+  color: #999;
+  background-color: #A0E7F8;
+  /* border-radius: 20rpx; */
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  margin-right: -10px;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.2);
+}
+.taskCategoriesText{
+  color: white;
+  font-weight: bold;
+}
+
+.tagCate{
+  font-size: 29rpx;
+  font-weight: inherit;
+  margin-top:15rpx;
+  text-align: right !important;
+  margin-right: 15rpx;
+  background-color: rgb(0, 32, 13);
+  border-radius: 30rpx;
+  padding:10rpx;
+  padding-top: 3rpx;
+  padding-bottom: 3rpx;
+  /* border: 1px solid #ccc; */
+  color: rgb(255, 255, 255);
+}
+
+.loadmore {
+  margin-top: 30px;
+  color: #888;
+  font-size: 30rpx;
+  line-height: 100rpx;
+  text-align: center;
+  }

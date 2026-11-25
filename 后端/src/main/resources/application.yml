@@ -1,0 +1,46 @@
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/qy?useUnicode=true&characterEncoding=UTF-8&userSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    password: 666666
+    timeout: 10s
+
+mybatis-plus:
+  #  # entity包路径,自行修改
+  typeAliasesPackage: cn.atzxc.qy.domain
+  type-aliases-package: cn.atzxc.qy.domain
+#  # enum包路径,自行修改
+#  #typeEnumsPackage: com.tunda.openai.common.enums
+#  global-config:
+#    db-config:
+#      db-column-underline: true
+#      # 逻辑删及设置默认值（deleted字段是数据库自定义字段）
+#      logic-delete-field: deleted
+#      logic-not-delete-value: 0
+#      logic-delete-value: 1
+  configuration:
+#    mapUnderscoreToCamelCase: true
+#     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl #开启sql日志
+     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 控制台 打印sql
+     map-underscore-to-camel-case: false  #关闭驼峰命名
+    #default-enum-type-handler: com.baomidou.mybatisplus.extension.handlers.MybatisEnumTypeHandler
+token:
+  expire: 300000
+
+# 用于生成JWT的盐值
+jwt:
+  secret: 1234567890
+# 微信小程序配置
+wx:
+  appId: wxec30179c33126466
+  appSecret: REPLACED_SENSITIVE_PLACEHOLDER
+  online_people_url: https://api.weixin.qq.com/sns/jscode2session
+server:
+  port: 8010

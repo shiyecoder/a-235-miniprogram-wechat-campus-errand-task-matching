@@ -1,0 +1,75 @@
+<!--pages/functionalColumns/publishTaskDelivery.wxml-->
+<!-- 
+  发布者的openid：系统自己获取
+  去什么地方取
+  送到哪里去
+  送出时间      ：什么时候开始送
+  截止时间      ：输入截至时间，后显示多少分钟
+  任务类型      ：用户发布的是什么任务，系统在功能专区点击后，会自己获取到任务类型
+      任务标题      ：暂定
+  任务详细描述  ： 描述详细信息
+  任务价格（有可能根据距离估算，也有可能自己填写）
+  性别要求
+  快递数量
+  期望送达时间
+ -->
+<!-- 第一部分  style="margin-top: 40rpx;-->
+<view class="OperaPeople">描述您的闲置</view>
+<view class="publishTask"> 
+  <!-- 1.1 购物信息输入 -->
+  <view >
+    <!-- 设置文本框居中 -->
+    <view style="display: flex;justify-content: center;align-items: center;">
+     <textarea id="custom-button" class="input" style="border: 1px solid #ccc;width: 100%; padding-top: 10px;padding-left: 10px;height: 100px;" name="remark" placeholder="请描述闲置的品牌型号、货品来源..." auto-focus="true"
+     bindinput="textareaChange" />
+    </view>
+  </view> 
+  <!-- 1.2 图片选择区域（必填） -->
+  <view class="imageButton">
+    <!-- 添加图片显示区 -->
+    <!-- wx:key="image.tempFilePath" -->
+    <image wx:for="{{imageList}}" wx:for-item="image" wx:key="tempFilePath" src="{{image.tempFilePath}}" mode="aspectFit" style="width: 100rpx; height: 100rpx;border: 3rpx solid #cacaca;border-radius: 15px;margin-right: 10rpx;" bind:tap="previewImage" data-src="{{image.tempFilePath}}"></image>
+    <!-- 点击添加图片 -->
+    <view bindtap="chooseImage" class="imageChoose" style="width: 100rpx; height: 100rpx;margin: 0px;display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <image src="../../../images/functionIcon/addimage.png" mode="aspectFit" style="width: 70rpx; height: 70rpx;"></image>
+      <text style="font-size: 20rpx;margin-bottom: 5rpx;">宝贝照片</text>
+    </view>
+  </view>
+
+
+</view>
+
+<!-- 第二部分 详细信息 -->
+<view class="OperaPeople">详细信息</view>
+<view class="publishTask">
+
+  <view class="detailCommon">
+    <view><image src="../../../images/functionIcon/title.png" style="width: 25rpx;height: 25rpx;"></image> 标题</view>
+    <input style="text-align: right;" placeholder="输入商品标题" bindinput="titleInputChange"/>
+  </view>
+  <view class="detailCommon">
+    <view><image src="../../../images/functionIcon/price.png" style="width: 25rpx;height: 25rpx;"></image> 价格</view>
+    <input style="text-align: right;" placeholder="输入闲置价格"  bindinput="priceInputChange"/>
+  </view>
+  <view class="detailCommon">
+    <view><image src="../../../images/functionIcon/remark.png" style="width: 25rpx;height: 25rpx;"></image> 备注</view>
+    <input style="text-align: right;" placeholder="输入备注信息"  bindinput="remarkInputChange"/>
+  </view>
+</view>
+
+
+<!-- 占用空间，让最后一部分全部显示出来，避免底部菜单遮挡 -->
+<view style="height:123rpx"></view>
+
+<!-- 最后一部分，菜单栏 -->
+<!-- index.wxml -->
+<view class="bottom-menu">
+
+  <view class="right-content">
+    <button type="primary" size="mini" plain="false" style="color:rgb(0, 0, 0);border-radius: 10px;margin-right: 10px;border: 1px solid #a8a7a7;" bind:tap="savePublish">保存草稿</button>
+    <button type="primary" size="mini" style="color:rgb(255, 255, 255);border-radius: 10px;background-color: #36c4e7;" bind:tap="kuaiPublish">立即发布</button>
+  </view>
+</view>
+
+
+

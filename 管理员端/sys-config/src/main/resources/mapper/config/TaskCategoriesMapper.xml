@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.config.mapper.TaskCategoriesMapper">
+    
+    <resultMap type="TaskCategories" id="TaskCategoriesResult">
+        <result property="CategoryId"    column="CategoryId"    />
+        <result property="CategoryName"    column="CategoryName"    />
+        <result property="CategoryRemark"    column="CategoryRemark"    />
+        <result property="CategoryColor"    column="CategoryColor"    />
+    </resultMap>
+
+    <sql id="selectTaskCategoriesVo">
+        select CategoryId, CategoryName, CategoryRemark, CategoryColor from task_categories
+    </sql>
+
+    <select id="selectTaskCategoriesList" parameterType="TaskCategories" resultMap="TaskCategoriesResult">
+        <include refid="selectTaskCategoriesVo"/>
+        <where>  
+            <if test="CategoryName != null  and CategoryName != ''"> and CategoryName like concat('%', #{CategoryName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectTaskCategoriesByCategoryId" parameterType="Long" resultMap="TaskCategoriesResult">
+        <include refid="selectTaskCategoriesVo"/>
+        where CategoryId = #{CategoryId}
+    </select>
+        
+    <insert id="insertTaskCategories" parameterType="TaskCategories" useGeneratedKeys="true" keyProperty="CategoryId">
+        insert into task_categories
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="CategoryName != null and CategoryName != ''">CategoryName,</if>
+            <if test="CategoryRemark != null">CategoryRemark,</if>
+            <if test="CategoryColor != null">CategoryColor,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="CategoryName != null and CategoryName != ''">#{CategoryName},</if>
+            <if test="CategoryRemark != null">#{CategoryRemark},</if>
+            <if test="CategoryColor != null">#{CategoryColor},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTaskCategories" parameterType="TaskCategories">
+        update task_categories
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="CategoryName != null and CategoryName != ''">CategoryName = #{CategoryName},</if>
+            <if test="CategoryRemark != null">CategoryRemark = #{CategoryRemark},</if>
+            <if test="CategoryColor != null">CategoryColor = #{CategoryColor},</if>
+        </trim>
+        where CategoryId = #{CategoryId}
+    </update>
+
+    <delete id="deleteTaskCategoriesByCategoryId" parameterType="Long">
+        delete from task_categories where CategoryId = #{CategoryId}
+    </delete>
+
+    <delete id="deleteTaskCategoriesByCategoryIds" parameterType="String">
+        delete from task_categories where CategoryId in 
+        <foreach item="CategoryId" collection="array" open="(" separator="," close=")">
+            #{CategoryId}
+        </foreach>
+    </delete>
+</mapper>

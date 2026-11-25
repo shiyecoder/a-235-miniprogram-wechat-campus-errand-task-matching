@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.atzxc.qy.mapper.UserMapper">
+
+    <resultMap id="UserWithSchoolAndCampus" type="cn.atzxc.qy.domain.User">
+        <id property="user_id" column="user_id"/>
+        <result property="university_id" column="university_id"/>
+        <result property="campus_id" column="campus_id"/>
+        <result property="openid" column="openid"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="fullName" column="full_name"/>
+        <result property="gender" column="gender"/>
+        <result property="registrationTime" column="registration_time"/>
+        <result property="lastLoginTime" column="last_login_time"/>
+        <result property="avatarImage" column="avatar_image"/>
+        <result property="userStatus" column="user_status"/>
+        <result property="balance" column="balance"/>
+        <result property="authStatus" column="auth_status"/>
+        <result property="university" column="university"/>
+        <result property="loginMethod" column="login_method"/>
+
+        <!-- 学校关联（如果使用） -->
+        <association property="universityinfo" javaType="cn.atzxc.qy.domain.University">
+            <id property="universityId" column="university_id"/>
+            <result property="universityName" column="university_name"/>
+            <result property="universityIconUrl" column="university_icon_url"/>
+            <result property="description" column="description"/>
+            <result property="dateAdded" column="date_added"/>
+        </association>
+
+        <!-- 校区关联（如果使用） -->
+        <association property="universitycampusinfo" javaType="cn.atzxc.qy.domain.UniversityCampus">
+            <id property="campusId" column="campus_id"/>
+            <result property="campusName" column="campus_name"/>
+            <result property="universityId" column="university_id"/>
+            <result property="description" column="description"/>
+            <result property="dateAdded" column="date_added"/>
+        </association>
+    </resultMap>
+
+    <select id="findUserWithSchoolAndCampus" resultMap="UserWithSchoolAndCampus">
+        SELECT
+            u.*,
+            s.university_name,
+            c.campus_name
+        FROM
+            user u
+                LEFT JOIN
+            university_campus c ON u.university_id = c.university_id
+                LEFT JOIN
+            University s ON c.university_id = s.university_id
+        WHERE
+            u.user_id = #{userId}
+    </select>
+
+</mapper>

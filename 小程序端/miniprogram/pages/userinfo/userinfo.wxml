@@ -1,0 +1,64 @@
+<!--pages/userInfo/userInfo.wxml-->
+<view class="edit_userInfo_wrap">
+    <!-- 用户头像 -->
+    <view class="user_avatar_wrap">
+        <!-- <image src="../../images/avatar.jpg"  mode="widthFix"/> -->
+        <!-- <image src="{{userInfo.avatarUrl}}"  mode="widthFix"/> -->
+        <!-- <button open-type="chooseAvatar" class="avatar" bindchooseavatar="chooseAvatar">
+            <image class="head-img" src="../../images/avatar.jpg" mode="widthFix"></image>
+        </button> -->
+        <view class="container">
+            <image src="{{userInfo.avatarImage ? userInfo.avatarImage :''}}" class="avatar" bindtap="chooseAndUploadFile"/>
+        </view>
+    </view>
+ 
+    <!-- 用户基本信息 -->
+    <view class="user_info_wrap">
+        <!-- 昵称设置 -->
+        <view class="user_name_wrap">
+            <view class="user_name" >
+                <text>昵称</text>
+                <navigator url="/pages/userinfo/editNickName/editNickName?nickName={{userInfo.username}}">
+                    {{ userInfo.username ? userInfo.username : '点击输入名称' }}
+                </navigator>
+            </view>
+        </view>
+ 
+        <!-- 基本信息设置 -->
+        <view class="edit_user_info_wrap">
+            <!-- <view class="user_birthday">
+                <text>生日</text>
+            </view> -->
+            <view class="user_sex" style="display: flex;">
+                <text>性别</text>
+                <picker  mode="selector" bindchange="bindSexDemandPickerChange" value="{{sexDemandIndex}}" range="{{sexDemand}}">
+                    <view class="picker">
+                        {{sexDemand[sexDemandIndex]}}    
+                    </view>
+                </picker>
+            </view>
+            <view class="user_sex" style="display: flex;">
+                <text>手机号</text>
+                <navigator url="/pages/userinfo/editPhone/editPhone?nickName={{userInfo.phoneNumber}}">
+                    {{userInfo.phoneNumber}}
+                </navigator>
+            </view>
+            <!-- <view class="user_address">
+                <text>地区</text>
+            </view> -->
+        </view>
+ 
+        <!-- 手机号设置 -->
+        <view class="phone_wrap">
+            <view class="userId_wrap" style="display: flex;">
+                <text class="label">ID</text>
+                <text class="user_id" style="width: 100%; text-align: right;">{{userInfo.user_id}}</text>
+            </view>
+        </view>
+    </view>
+ 
+    <!-- 保存按钮 -->
+    <view class="save_button">
+        <button bind:tap="saveUser">保存编辑</button>
+    </view>
+</view>

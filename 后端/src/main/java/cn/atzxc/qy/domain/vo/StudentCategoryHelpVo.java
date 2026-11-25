@@ -1,0 +1,51 @@
+package cn.atzxc.qy.domain.vo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+/**
+ * 校园公益返回的对象 students_help
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+public class StudentCategoryHelpVo {
+
+    private static final long serialVersionUID = 1L;
+
+    /** $column.columnComment */
+    private Long shelpId;
+    /** 发布者 */
+    private Long userId;
+    /** 发布者的昵称 */
+    private String username;
+    /** 发布者的头像地址 */
+    private String avatarImage;
+    /** 互助分类 */
+    private Long CategoryId;
+    /** 互助分类 */
+    private String categoryName;
+    /** 互助状态 */
+    private Long status_id;
+    /** 互助状态 */
+    private String statusName;
+    /** 互助标题 */
+    private String title;
+    /** 赏金 */
+    private BigDecimal Price;
+    /** 详情图片 */
+    private String imageURL;
+    /** 备注 */
+    private String remark;
+    /** 互助描述 */
+    private String Description;
+    /** 创建时间 */
+    private Date CreateTime;
+
+}

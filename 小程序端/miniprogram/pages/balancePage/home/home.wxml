@@ -1,0 +1,49 @@
+<!-- 第一部分 余额展示 -->
+<view class="balance_body">
+    <view class="AccountBalance">
+        <view>账户余额（元）</view>
+        <view style="margin-top: 20rpx;margin-left: 50rpx;font-weight: bold;">￥ {{balance}}</view>
+    </view>
+</view>
+
+<view class="user_edit_con">
+    <view bindtap="goRecharge">
+      <view class="user_edit_li">
+        <view class="user_edit_li_title">
+          <text style="color:#63B8FF">💰</text>
+          <text class="fr grey">  充值</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+    <view bindtap="goWithdraw">
+      <view class="user_edit_li">
+        <view class="user_edit_li_title">
+          <text style="color:#63B8FF">🧮</text>
+          <text class="fr grey">  提现</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+    <view bindtap="goRecords">
+      <view class="user_edit_li">
+        <view class="user_edit_li_title">
+          <text style="color:#63B8FF">💸</text>
+          <text class="fr grey">  余额明细</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+</view>
+
+<view class="user_edit_con">
+    <view bindtap="goPayPassword">
+      <view class="user_edit_li">
+        <view class="user_edit_li_title">
+          <text style="color:#63B8FF">🔐</text>
+          <text class="fr grey">  支付密码管理</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </view>
+</view>

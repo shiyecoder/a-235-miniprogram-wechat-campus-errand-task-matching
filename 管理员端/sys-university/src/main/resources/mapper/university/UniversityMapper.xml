@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.university.mapper.UniversityMapper">
+    
+    <resultMap type="University" id="UniversityResult">
+        <result property="universityId"    column="university_id"    />
+        <result property="universityName"    column="university_name"    />
+        <result property="universityIconUrl"    column="university_icon_url"    />
+        <result property="description"    column="description"    />
+        <result property="dateAdded"    column="date_added"    />
+        <result property="useStatus"    column="use_status"    />
+    </resultMap>
+
+    <sql id="selectUniversityVo">
+        select university_id, university_name, university_icon_url, description, date_added, use_status from university
+    </sql>
+
+    <select id="selectUniversityList" parameterType="University" resultMap="UniversityResult">
+        <include refid="selectUniversityVo"/>
+        <where>  
+            <if test="universityName != null  and universityName != ''"> and university_name like concat('%', #{universityName}, '%')</if>
+            <if test="dateAdded != null "> and date_added like concat('%', #{dateAdded}, '%')</if>
+            <if test="useStatus != null  and useStatus != ''"> and use_status = #{useStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectUniversityByUniversityId" parameterType="Long" resultMap="UniversityResult">
+        <include refid="selectUniversityVo"/>
+        where university_id = #{universityId}
+    </select>
+        
+    <insert id="insertUniversity" parameterType="University" useGeneratedKeys="true" keyProperty="universityId">
+        insert into university
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="universityName != null and universityName != ''">university_name,</if>
+            <if test="universityIconUrl != null">university_icon_url,</if>
+            <if test="description != null">description,</if>
+            <if test="dateAdded != null">date_added,</if>
+            <if test="useStatus != null">use_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="universityName != null and universityName != ''">#{universityName},</if>
+            <if test="universityIconUrl != null">#{universityIconUrl},</if>
+            <if test="description != null">#{description},</if>
+            <if test="dateAdded != null">#{dateAdded},</if>
+            <if test="useStatus != null">#{useStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUniversity" parameterType="University">
+        update university
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="universityName != null and universityName != ''">university_name = #{universityName},</if>
+            <if test="universityIconUrl != null">university_icon_url = #{universityIconUrl},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="dateAdded != null">date_added = #{dateAdded},</if>
+            <if test="useStatus != null">use_status = #{useStatus},</if>
+        </trim>
+        where university_id = #{universityId}
+    </update>
+
+    <delete id="deleteUniversityByUniversityId" parameterType="Long">
+        delete from university where university_id = #{universityId}
+    </delete>
+
+    <delete id="deleteUniversityByUniversityIds" parameterType="String">
+        delete from university where university_id in 
+        <foreach item="universityId" collection="array" open="(" separator="," close=")">
+            #{universityId}
+        </foreach>
+    </delete>
+
+    <!--================================-->
+    <resultMap id="GetUniversityId" type="java.lang.Long">
+        <id property="universityId" column="university_id"/>
+    </resultMap>
+
+    <sql id="selectUniversityId">
+        select university_id from university
+    </sql>
+
+    <select id="selectUniversityIdByName" parameterType="String" resultMap="GetUniversityId">
+        <include refid="selectUniversityId"/>
+        <where>
+            <if test="universityName != null  and universityName != ''"> university_name = #{universityName}</if>
+        </where>
+    </select>
+</mapper>

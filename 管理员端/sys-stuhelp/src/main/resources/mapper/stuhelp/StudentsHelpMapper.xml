@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stuhelp.mapper.StudentsHelpMapper">
+    
+    <resultMap type="StudentsHelp" id="StudentsHelpResult">
+        <result property="shelpId"    column="shelp_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="CategoryId"    column="CategoryId"    />
+        <result property="statusId"    column="status_id"    />
+        <result property="title"    column="title"    />
+        <result property="Price"    column="Price"    />
+        <result property="imageURL"    column="imageURL"    />
+        <result property="Description"    column="Description"    />
+        <result property="remark"    column="remark"    />
+        <result property="CreateTime"    column="CreateTime"    />
+        <result property="UpdateTime"    column="UpdateTime"    />
+    </resultMap>
+
+    <sql id="selectStudentsHelpVo">
+        select shelp_id, user_id, CategoryId, status_id, title, Price, imageURL, Description, remark, CreateTime, UpdateTime from students_help
+    </sql>
+
+    <select id="selectStudentsHelpList" parameterType="StudentsHelp" resultMap="StudentsHelpResult">
+        <include refid="selectStudentsHelpVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="CategoryId != null "> and CategoryId = #{CategoryId}</if>
+            <if test="statusId != null "> and status_id = #{statusId}</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="Price != null "> and Price = #{Price}</if>
+            <if test="imageURL != null  and imageURL != ''"> and imageURL = #{imageURL}</if>
+            <if test="Description != null  and Description != ''"> and Description = #{Description}</if>
+            <if test="CreateTime != null "> and CreateTime = #{CreateTime}</if>
+            <if test="UpdateTime != null "> and UpdateTime = #{UpdateTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectStudentsHelpByShelpId" parameterType="Long" resultMap="StudentsHelpResult">
+        <include refid="selectStudentsHelpVo"/>
+        where shelp_id = #{shelpId}
+    </select>
+        
+    <insert id="insertStudentsHelp" parameterType="StudentsHelp" useGeneratedKeys="true" keyProperty="shelpId">
+        insert into students_help
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="CategoryId != null">CategoryId,</if>
+            <if test="statusId != null">status_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="Price != null">Price,</if>
+            <if test="imageURL != null and imageURL != ''">imageURL,</if>
+            <if test="Description != null">Description,</if>
+            <if test="remark != null">remark,</if>
+            <if test="CreateTime != null">CreateTime,</if>
+            <if test="UpdateTime != null">UpdateTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="CategoryId != null">#{CategoryId},</if>
+            <if test="statusId != null">#{statusId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="Price != null">#{Price},</if>
+            <if test="imageURL != null and imageURL != ''">#{imageURL},</if>
+            <if test="Description != null">#{Description},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="CreateTime != null">#{CreateTime},</if>
+            <if test="UpdateTime != null">#{UpdateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateStudentsHelp" parameterType="StudentsHelp">
+        update students_help
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="CategoryId != null">CategoryId = #{CategoryId},</if>
+            <if test="statusId != null">status_id = #{statusId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="Price != null">Price = #{Price},</if>
+            <if test="imageURL != null and imageURL != ''">imageURL = #{imageURL},</if>
+            <if test="Description != null">Description = #{Description},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="CreateTime != null">CreateTime = #{CreateTime},</if>
+            <if test="UpdateTime != null">UpdateTime = #{UpdateTime},</if>
+        </trim>
+        where shelp_id = #{shelpId}
+    </update>
+
+    <delete id="deleteStudentsHelpByShelpId" parameterType="Long">
+        delete from students_help where shelp_id = #{shelpId}
+    </delete>
+
+    <delete id="deleteStudentsHelpByShelpIds" parameterType="String">
+        delete from students_help where shelp_id in 
+        <foreach item="shelpId" collection="array" open="(" separator="," close=")">
+            #{shelpId}
+        </foreach>
+    </delete>
+
+
+
+    <!--========================================================================================-->
+    <resultMap type="StudentCategoryHelpVo" id="StudentCategoryHelpVoResult">
+        <id property="shelpId" column="shelp_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="categoryName" column="CategoryNickname"/>
+        <result property="CategoryId" column="CategoryId"/>
+        <result property="statusName" column="StatusNickname"/>
+        <result property="status_id" column="status_id"/>
+        <result property="title" column="title"/>
+        <result property="Price" column="Price"/>
+        <result property="imageURL" column="imageURL"/>
+        <result property="remark" column="remark"/>
+        <result property="Description" column="Description"/>
+        <result property="CreateTime" column="CreateTime"/>
+    </resultMap>
+
+    <sql id="selectStudentCategoryHelpVo">
+        SELECT
+            sh.shelp_id,
+            sh.user_id,
+            u.username,
+            sh.CategoryId,
+            tc.CategoryName AS CategoryNickname,
+            sh.status_id,
+            ts.status_name AS StatusNickname,
+            sh.title,
+            sh.Price,
+            sh.imageURL,
+            sh.Description,
+            sh.remark,
+            sh.CreateTime
+        FROM
+            students_help sh
+        JOIN
+            task_categories tc ON sh.CategoryId = tc.CategoryId
+        JOIN
+            task_status ts ON sh.status_id = ts.status_id
+        LEFT JOIN
+            user u ON sh.user_id = u.user_id
+    </sql>
+
+    <select id="selectStudentsAndCategoryHelpList" parameterType="StudentCategoryHelpVo" resultMap="StudentCategoryHelpVoResult">
+        <include refid="selectStudentCategoryHelpVo"/>
+        <where>
+            <if test="categoryName != null  and categoryName != ''"> and CategoryName like concat('%', #{categoryName}, '%')</if>
+            <if test="statusName != null  and statusName != ''"> and status_name like concat('%', #{statusName}, '%')</if>
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+        </where>
+    </select>
+
+
+    <select id="selectStudentsAndCategoryHelpVoByShelpId" parameterType="Long" resultMap="StudentCategoryHelpVoResult">
+        <include refid="selectStudentCategoryHelpVo"/>
+        where shelp_id = #{shelpId}
+    </select>
+
+
+
+
+
+
+
+
+
+</mapper>

@@ -1,0 +1,33 @@
+page { background: #f5f5f5; }
+.container { padding: 20rpx; }
+.balance-card {
+  background: linear-gradient(135deg, #A0E7F8, #7dd3f0);
+  border-radius: 20rpx; padding: 40rpx; margin-bottom: 30rpx;
+}
+.balance-label { display: block; font-size: 28rpx; color: rgba(255,255,255,0.9); }
+.balance-value { display: block; font-size: 56rpx; font-weight: bold; color: #fff; margin-top: 16rpx; }
+.withdraw-box {
+  background: #fff; border-radius: 20rpx; padding: 30rpx; margin-bottom: 30rpx;
+}
+.withdraw-label { font-size: 28rpx; color: #666; }
+.withdraw-input-box {
+  display: flex; align-items: center; border-bottom: 2rpx solid #eee;
+  padding: 20rpx 0; margin-top: 10rpx;
+}
+.withdraw-symbol { font-size: 48rpx; font-weight: bold; color: #333; margin-right: 16rpx; }
+.withdraw-input { flex: 1; font-size: 48rpx; font-weight: bold; }
+.withdraw-all {
+  font-size: 26rpx; color: #07c160; margin-top: 16rpx; text-align: right;
+}
+.tips-box {
+  background: #fff; border-radius: 20rpx; padding: 30rpx; margin-bottom: 40rpx;
+}
+.tips-title { display: block; font-size: 28rpx; color: #333; font-weight: 500; margin-bottom: 16rpx; }
+.tips-item { display: block; font-size: 24rpx; color: #999; line-height: 40rpx; }
+.withdraw-btn {
+  margin: 0 10rpx; background: #07c160 !important; color: #fff !important;
+  border-radius: 50rpx; font-size: 32rpx; height: 90rpx;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; line-height: 1;
+}
+.withdraw-btn::after { border: none; }

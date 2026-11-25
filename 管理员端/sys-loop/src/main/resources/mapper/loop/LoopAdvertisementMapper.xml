@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.loop.mapper.LoopAdvertisementMapper">
+    
+    <resultMap type="LoopAdvertisement" id="LoopAdvertisementResult">
+        <result property="id"    column="id"    />
+        <result property="loopAdvertiseName"    column="loopAdvertiseName"    />
+        <result property="loopAdvertiseUrl"    column="loopAdvertiseUrl"    />
+        <result property="loopUniversity"    column="loopUniversity"    />
+        <result property="commonLoop"    column="commonLoop"    />
+    </resultMap>
+
+    <sql id="selectLoopAdvertisementVo">
+        select id, loopAdvertiseName, loopAdvertiseUrl, loopUniversity, commonLoop from loop_advertisement
+    </sql>
+
+    <select id="selectLoopAdvertisementList" parameterType="LoopAdvertisement" resultMap="LoopAdvertisementResult">
+        <include refid="selectLoopAdvertisementVo"/>
+        <where>  
+            <if test="loopAdvertiseName != null  and loopAdvertiseName != ''"> and loopAdvertiseName like concat('%', #{loopAdvertiseName}, '%')</if>
+            <if test="loopAdvertiseUrl != null  and loopAdvertiseUrl != ''"> and loopAdvertiseUrl = #{loopAdvertiseUrl}</if>
+            <if test="loopUniversity != null  and loopUniversity != ''"> and loopUniversity = #{loopUniversity}</if>
+            <if test="commonLoop != null  and commonLoop != ''"> and commonLoop = #{commonLoop}</if>
+        </where>
+    </select>
+    
+    <select id="selectLoopAdvertisementById" parameterType="Integer" resultMap="LoopAdvertisementResult">
+        <include refid="selectLoopAdvertisementVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertLoopAdvertisement" parameterType="LoopAdvertisement" useGeneratedKeys="true" keyProperty="id">
+        insert into loop_advertisement
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="loopAdvertiseName != null and loopAdvertiseName != ''">loopAdvertiseName,</if>
+            <if test="loopAdvertiseUrl != null and loopAdvertiseUrl != ''">loopAdvertiseUrl,</if>
+            <if test="loopUniversity != null">loopUniversity,</if>
+            <if test="commonLoop != null">commonLoop,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="loopAdvertiseName != null and loopAdvertiseName != ''">#{loopAdvertiseName},</if>
+            <if test="loopAdvertiseUrl != null and loopAdvertiseUrl != ''">#{loopAdvertiseUrl},</if>
+            <if test="loopUniversity != null">#{loopUniversity},</if>
+            <if test="commonLoop != null">#{commonLoop},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLoopAdvertisement" parameterType="LoopAdvertisement">
+        update loop_advertisement
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="loopAdvertiseName != null and loopAdvertiseName != ''">loopAdvertiseName = #{loopAdvertiseName},</if>
+            <if test="loopAdvertiseUrl != null and loopAdvertiseUrl != ''">loopAdvertiseUrl = #{loopAdvertiseUrl},</if>
+            <if test="loopUniversity != null">loopUniversity = #{loopUniversity},</if>
+            <if test="commonLoop != null">commonLoop = #{commonLoop},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLoopAdvertisementById" parameterType="Integer">
+        delete from loop_advertisement where id = #{id}
+    </delete>
+
+    <delete id="deleteLoopAdvertisementByIds" parameterType="String">
+        delete from loop_advertisement where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="balance-card">
+    <text class="balance-label">可提现余额（元）</text>
+    <text class="balance-value">¥ {{balance}}</text>
+  </view>
+
+  <view class="withdraw-box">
+    <text class="withdraw-label">提现金额</text>
+    <view class="withdraw-input-box">
+      <text class="withdraw-symbol">¥</text>
+      <input class="withdraw-input" type="digit" placeholder="请输入提现金额"
+             value="{{amount}}" bindinput="onAmountInput" />
+    </view>
+    <view class="withdraw-all" bindtap="withdrawAll">全部提现</view>
+  </view>
+
+  <view class="tips-box">
+    <text class="tips-title">提现说明</text>
+    <text class="tips-item">· 提现金额不能超过可用余额</text>
+    <text class="tips-item">· 提现需要输入支付密码确认</text>
+    <text class="tips-item">· 提现将在1-3个工作日内到账</text>
+  </view>
+
+  <button class="withdraw-btn" bindtap="onWithdraw">确认提现</button>
+</view>
+
+<pay-dialog id="payDialog" show="{{showPayDialog}}" amount="{{amount}}" title="提现确认"
+            bind:confirm="onPayConfirm" bind:close="onPayClose" bind:success="onPaySuccess" />

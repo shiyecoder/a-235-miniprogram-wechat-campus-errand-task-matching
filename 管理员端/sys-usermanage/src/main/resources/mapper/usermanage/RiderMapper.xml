@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.usermanage.mapper.RiderMapper">
+    
+    <resultMap type="Rider" id="RiderResult">
+        <result property="riderId"    column="rider_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="username"    column="username"    />
+        <result property="name"    column="name"    />
+        <result property="phone"    column="phone"    />
+        <result property="email"    column="email"    />
+        <result property="scores"    column="scores"    />
+        <result property="registrationDate"    column="registration_date"    />
+        <result property="identificationStuNumber"    column="identification_stu_number"    />
+        <result property="identificationStuImageUrl"    column="identification_stu_image_url"    />
+        <result property="identificationCardNumber"    column="identification_card_number"    />
+        <result property="identificationCardImageUrl"    column="identification_card_image_url"    />
+        <result property="authStatus"    column="auth_status"    />
+    </resultMap>
+
+    <sql id="selectRiderVo">
+        select r.rider_id, r.user_id, u.username, r.name, r.phone, r.email, r.scores, r.registration_date,
+               r.identification_stu_number, r.identification_stu_image_url, r.identification_card_number,
+               r.identification_card_image_url, r.auth_status
+        from rider r
+        LEFT JOIN user u ON r.user_id = u.user_id
+    </sql>
+
+    <select id="selectRiderList" parameterType="Rider" resultMap="RiderResult">
+        <include refid="selectRiderVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and r.name like concat('%', #{name}, '%')</if>
+            <if test="phone != null  and phone != ''"> and r.phone = #{phone}</if>
+            <if test="email != null  and email != ''"> and r.email = #{email}</if>
+            <if test="scores != null "> and r.scores = #{scores}</if>
+            <if test="registrationDate != null "> and r.registration_date = #{registrationDate}</if>
+            <if test="identificationStuNumber != null  and identificationStuNumber != ''"> and r.identification_stu_number = #{identificationStuNumber}</if>
+            <if test="identificationStuImageUrl != null  and identificationStuImageUrl != ''"> and r.identification_stu_image_url = #{identificationStuImageUrl}</if>
+            <if test="identificationCardNumber != null  and identificationCardNumber != ''"> and r.identification_card_number = #{identificationCardNumber}</if>
+            <if test="identificationCardImageUrl != null  and identificationCardImageUrl != ''"> and r.identification_card_image_url = #{identificationCardImageUrl}</if>
+            <if test="authStatus != null  and authStatus != ''"> and r.auth_status = #{authStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectRiderByRiderId" parameterType="Long" resultMap="RiderResult">
+        <include refid="selectRiderVo"/>
+        where r.rider_id = #{riderId}
+    </select>
+        
+    <insert id="insertRider" parameterType="Rider" useGeneratedKeys="true" keyProperty="riderId">
+        insert into rider
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="name != null and name != ''">name,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="email != null">email,</if>
+            <if test="scores != null">scores,</if>
+            <if test="registrationDate != null">registration_date,</if>
+            <if test="identificationStuNumber != null and identificationStuNumber != ''">identification_stu_number,</if>
+            <if test="identificationStuImageUrl != null">identification_stu_image_url,</if>
+            <if test="identificationCardNumber != null and identificationCardNumber != ''">identification_card_number,</if>
+            <if test="identificationCardImageUrl != null">identification_card_image_url,</if>
+            <if test="authStatus != null">auth_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="email != null">#{email},</if>
+            <if test="scores != null">#{scores},</if>
+            <if test="registrationDate != null">#{registrationDate},</if>
+            <if test="identificationStuNumber != null and identificationStuNumber != ''">#{identificationStuNumber},</if>
+            <if test="identificationStuImageUrl != null">#{identificationStuImageUrl},</if>
+            <if test="identificationCardNumber != null and identificationCardNumber != ''">#{identificationCardNumber},</if>
+            <if test="identificationCardImageUrl != null">#{identificationCardImageUrl},</if>
+            <if test="authStatus != null">#{authStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateRider" parameterType="Rider">
+        update rider
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="scores != null">scores = #{scores},</if>
+            <if test="registrationDate != null">registration_date = #{registrationDate},</if>
+            <if test="identificationStuNumber != null and identificationStuNumber != ''">identification_stu_number = #{identificationStuNumber},</if>
+            <if test="identificationStuImageUrl != null">identification_stu_image_url = #{identificationStuImageUrl},</if>
+            <if test="identificationCardNumber != null and identificationCardNumber != ''">identification_card_number = #{identificationCardNumber},</if>
+            <if test="identificationCardImageUrl != null">identification_card_image_url = #{identificationCardImageUrl},</if>
+            <if test="authStatus != null">auth_status = #{authStatus},</if>
+        </trim>
+        where rider_id = #{riderId}
+    </update>
+
+    <delete id="deleteRiderByRiderId" parameterType="Long">
+        delete from rider where rider_id = #{riderId}
+    </delete>
+
+    <delete id="deleteRiderByRiderIds" parameterType="String">
+        delete from rider where rider_id in 
+        <foreach item="riderId" collection="array" open="(" separator="," close=")">
+            #{riderId}
+        </foreach>
+    </delete>
+</mapper>

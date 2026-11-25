@@ -1,0 +1,31 @@
+<!-- 在 .wxml 文件中 -->
+<view class="search-container">
+    <!-- 搜索框 -->
+    <view style="border: 1px solid rgb(134, 132, 132);border-radius: 20px;margin: 3px;display: flex;align-items: center;">
+        <icon class="icon-small" type="search" size="16" style="margin-left: 10rpx;"></icon>
+        <input class="search-input" auto-focus placeholder="请输入您要搜索的内容" />
+        <button class="search-button" style="width:auto;border-radius: 20px;padding-top: 5rpx;padding-bottom: 5rpx;padding-left: 20rpx;padding-right: 20rpx;margin-right: 10rpx;background-color: #A0E7F8;font-weight: normal;color: white;">搜索</button>
+    </view>
+
+    <!-- 
+        搜索历史
+            1.通过异步请求，在界面加载时，发送请求送到后台查询
+            2.请求结束，返回给前端一个JSON数据，列表
+            3.通过循环遍历，赋值给前端渲染
+            4.当我们点击了指定的搜索历史时，获取到指定搜索历史的Id或者搜索内容
+            5.赋值给当前要搜索的内容
+            6.进行搜索
+     -->
+    <view class="history-container">
+        <view class="title-and-clear">
+            <text class="history-title">搜索历史</text>
+            <view class="clear-history-btn" bind:tap="onClearHistory">清空</view>
+        </view>
+        <view wx:for="{{historyList}}" wx:for-item="item" wx:key="item">
+            <text class="history-item" bindtap="onHistoryItemClick" style="white-space: nowrap; overflow: hidden;text-overflow: ellipsis;display: inline-block;max-width: 100%;">{{item}}</text>
+        </view>
+    </view>
+
+
+</view>
+

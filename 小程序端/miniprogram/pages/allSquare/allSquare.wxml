@@ -1,0 +1,131 @@
+<!--第一部分 首页 - 万能广场 全部界面-->
+<view class="navigation_choose">
+
+    <button class="module {{activeTab === 'ReSell' ? 'active' : ''}}"  bindtap="switchTab" data-tab="ReSell"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 20rpx;">跳蚤市场</button>
+    <button class="module {{activeTab === 'LostFound' ? 'active' : ''}}" 
+    bindtap="switchTab" data-tab="LostFound"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 3px;">失物招领</button>
+
+    <!-- 右边 - 搜索 -->
+    <view class="search-container">
+        <view style="border: 1px solid rgb(182, 180, 180);border-radius: 20px;margin: 3px;display: flex;align-items: center;" bind:tap="ToSearchPage">
+            <icon class="icon-small" type="search" size="16" style="margin-left: 20rpx;"></icon>
+            <view class="search-input" style="margin-right: 20rpx;font-weight: 300;font-size: small;" >搜索</view>
+        </view>
+    </view>
+</view>
+
+<!-- 第二部分 显示跳蚤市场 和 失物招领 -->
+<!-- 跳骚市场 -->
+<view class="show_publish_order" wx:if="{{activeTab === 'ReSell'}}">
+
+  <image wx:for="{{products}}" data-product="{{item}}" style="display:none;" wx:key="*this" bindload="imgLoad" mode="widthFix" src="{{item.imageURL}}"></image>
+  <view class="content">
+    <view class="left">
+      <view wx:for="{{lList}}" wx:key="*this" class="product-item" data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-title">
+            {{item.title}}
+          </view>
+          <view class="product-price">
+            {{item.price}}
+          </view>
+          <!-- 发布者头像显示 -->
+          <view style="display: flex; align-items: center; justify-content: space-between;">
+              <view style="display: flex; align-items: center;max-width: 50%;">
+                  <image style="width: 17px; height: 17px; border-radius: 50%; margin: 15rpx;margin-bottom: 0rpx;vertical-align: middle;" src="{{item.avatarImage}}" mode="aspectFit"/>
+                  <text style="vertical-align: middle;margin: 15rpx;margin-left: -5rpx;margin-bottom: 0rpx;font-size: 22rpx;font-weight: inherit;overflow: hidden; white-space: nowrap; text-overflow: ellipsis;max-width: 60%;flex: 1;">{{item.username}}</text>
+              </view>
+              <text class="{{item.categoryName==='校园闲置' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}
+              </text>
+          </view>
+      </view>
+    </view>
+    <view class="right">
+      <view wx:for="{{rList}}" wx:key="*this" class="product-item"  data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-title">
+            {{item.title}}
+          </view>
+          <view class="product-price">
+            {{item.price}}
+          </view>
+          <!-- 发布者头像显示 -->
+          <view style="display: flex; align-items: center; justify-content: space-between;">
+              <view style="display: flex; align-items: center;max-width: 50%;">
+                  <image style="width: 17px; height: 17px; border-radius: 50%; margin: 15rpx;margin-bottom: 0rpx;vertical-align: middle;" src="{{item.avatarImage}}" mode="aspectFit"/>
+                  <text style="vertical-align: middle;margin: 15rpx;margin-left: -5rpx;margin-bottom: 0rpx;font-size: 22rpx;font-weight: inherit;overflow: hidden; white-space: nowrap; text-overflow: ellipsis;max-width: 60%;flex: 1;">{{item.username}}</text>
+              </view>
+              <text class="{{item.categoryName==='校园闲置' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}
+              </text>
+          </view>
+
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="loadmore loading">正在加载111...</view>
+  <view wx:else class="loadmore">没有更多内容了</view>
+
+</view>
+
+<!-- 失物招领 -->
+<view class="show_publish_order" wx:if="{{activeTab === 'LostFound'}}">
+  <image wx:for="{{products}}" data-product="{{item}}" style="display:none;" wx:key="*this" bindload="imgLoad" mode="widthFix" src="{{item.imageURL}}"></image>
+  <view class="content">
+    <view class="left">
+      <view wx:for="{{lList}}" wx:key="*this" class="product-item" data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-title">
+            {{item.title}}
+          </view>
+          <view class="product-price">
+            {{item.price}}
+          </view>
+          <!-- 发布者头像显示 -->
+          <view style="display: flex; align-items: center; justify-content: space-between;">
+              <view style="display: flex; align-items: center;max-width: 50%;">
+                  <image style="width: 17px; height: 17px; border-radius: 50%; margin: 15rpx;margin-bottom: 0rpx;vertical-align: middle;" src="{{item.avatarImage}}" mode="aspectFit"/>
+                  <text style="vertical-align: middle;margin: 15rpx;margin-left: -5rpx;margin-bottom: 0rpx;font-size: 22rpx;font-weight: inherit;overflow: hidden; white-space: nowrap; text-overflow: ellipsis;max-width: 60%;flex: 1;">{{item.username}}</text>
+              </view>
+              <text class="{{item.categoryName==='校园闲置' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}
+              </text>
+          </view>
+      </view>
+    </view>
+    <view class="right">
+      <view wx:for="{{rList}}" wx:key="*this" class="product-item"  data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-title">
+            {{item.title}}
+          </view>
+          <view class="product-price">
+            {{item.price}}
+          </view>
+          <!-- 发布者头像显示 -->
+          <view style="display: flex; align-items: center; justify-content: space-between;">
+              <view style="display: flex; align-items: center;max-width: 50%;">
+                  <image style="width: 17px; height: 17px; border-radius: 50%; margin: 15rpx;margin-bottom: 0rpx;vertical-align: middle;" src="{{item.avatarImage}}" mode="aspectFit"/>
+                  <text style="vertical-align: middle;margin: 15rpx;margin-left: -5rpx;margin-bottom: 0rpx;font-size: 22rpx;font-weight: inherit;overflow: hidden; white-space: nowrap; text-overflow: ellipsis;max-width: 60%;flex: 1;">{{item.username}}</text>
+              </view>
+              <text class="{{item.categoryName==='校园闲置' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}
+              </text>
+          </view>
+
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="loadmore loading">正在加载111...</view>
+  <view wx:else class="loadmore">没有更多内容了</view>
+
+</view>

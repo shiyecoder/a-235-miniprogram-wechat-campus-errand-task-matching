@@ -1,0 +1,49 @@
+<!--pages/tasksRoom/tasksRoom.wxml-->
+<view style="background-color: white;padding: 25rpx;border-radius: 20px;margin-top: 17rpx;"
+    wx:for="{{tasks}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToTaskDetails">
+
+  <view class='seria'>
+      <label class='seriac_name'>
+        订单编号
+        <text>{{item.taskCode}}</text>
+      </label>
+      <!-- 订单状态 -->
+      <label class='seriac_start'>
+        {{item.taskStatus}}</label>
+  </view>
+    <!-- 列表 -->
+  <view class='list'>
+      <!-- 列表图片 -->
+      <image class="list_img" src="{{item.taskImageUrl[0]}}"></image>
+      <!-- <image class='list_img' src='{{JSON.parse(item.taskImageurl)[0]}}'></image> -->
+      <!-- 列表标题 -->
+      <label class='list_name'>
+          <view>{{item.category}}</view>
+          <view>物品个数:{{item.taskGoodsNum}}个</view>
+          <view>物品体积:{{item.taskSize}}</view>
+          <view>性别要求:{{item.taskSexdemand}}</view>
+      </label>
+      <!-- 列表价格 -->
+      <label class='list_money'>￥{{item.taskReward}}</label>
+  </view>
+
+  <view class="taskInfo">
+          <view class="taskAddress">
+            <view class="rounded-circle">
+              <!-- <view class="inner-circle">起</view> -->
+              <image src="../../images/tasks/qi.png" class="inner-circle" mode="aspectFit"/>
+            </view>
+            <text class="taskLocation" style="color: #000000; ">{{item.addressHome.university}}{{item.addressHome.campus}}{{item.addressHome.detailAddress}}</text>
+          </view>
+          <view class="taskAddress">
+            <view class="rounded-circle">
+              <image src="../../images/tasks/zhong.png" class="inner-circle" mode="aspectFit"/>
+            </view>
+            <text class="taskLocation" style="color: #000000; ">{{item.addressGo.university}}{{item.addressGo.campus}}{{item.addressGo.detailAddress}}</text>
+          </view>
+  </view>
+
+</view>
+
+<view wx:if="{{hasMore}}" class="loadmore loading">正在加载111...</view>
+    <view wx:else class="loadmore">~没有更多内容了~</view>

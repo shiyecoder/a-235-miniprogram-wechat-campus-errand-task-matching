@@ -1,0 +1,126 @@
+<!--pages/campusCircle/campusCircle.wxml-->
+
+<view style="position:fixed;width:100%; top:0px; z-index:999">
+  <view style="height: {{statusBarHeight}}px;background-color: rgb(255, 255, 255);"></view>
+  <view class="university_navigation" style="height: {{MenuButtonHeight}}px;">
+    <button id="btn" plain="false" class="mini-btn university_choose" type="default" size="mini" bind:tap="selectCollegeLogin">
+      {{university === "" ? "请点击选择学校" : university}}
+    </button>
+  </view>
+  <view class="navigation_choose">
+    <button class="module {{activeTab === 'myCampus' ? 'active' : ''}}" bindtap="switchTab" data-tab="myCampus"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 20rpx;">我的校园</button>
+    <button class="module {{activeTab === 'postDynamic' ? 'active' : ''}}" bindtap="switchTab" data-tab="postDynamic"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 3px;">发布动态</button>
+    <button class="module {{activeTab === 'campusTask' ? 'active' : ''}}" bindtap="switchTab" data-tab="campusTask"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 3px;">校园任务</button>
+    <button class="module {{activeTab === 'mySurroundings' ? 'active' : ''}}" bindtap="switchTab" data-tab="mySurroundings"
+    style="height: {{rowHeight}}px;font-size: 15px;width: 20%;margin: 0%;margin-left: 3px;">我的周边</button>
+  </view>
+</view>
+
+<view style="margin-top: {{sumHeight+9}}px;"></view>
+
+
+<!-- ==================== 我的校园：校园互助列表 ==================== -->
+<view class="tab-content" wx:if="{{activeTab === 'myCampus'}}">
+  <view wx:if="{{helpList.length === 0}}" class="empty-tip">暂无校园动态</view>
+  <view class="help-card" wx:for="{{helpList}}" wx:key="shelpId" bindtap="toHelpDetail" data-id="{{item.shelpId}}">
+    <view class="help-header">
+      <image class="help-avatar" src="{{item.avatarImage || '/images/default_avatar.png'}}" mode="aspectFill"></image>
+      <view class="help-user-info">
+        <text class="help-username">{{item.username || '匿名用户'}}</text>
+        <text class="help-time">{{item.createTime || ''}}</text>
+      </view>
+      <text class="help-category-tag">{{item.categoryName}}</text>
+    </view>
+    <view class="help-title">{{item.title}}</view>
+    <view class="help-desc" wx:if="{{item.description}}">{{item.description}}</view>
+    <image class="help-image" wx:if="{{item.imageURL}}" src="{{item.imageURL}}" mode="aspectFill" catchtap="previewHelpImage" data-src="{{item.imageURL}}"></image>
+    <view class="help-footer">
+      <text class="help-price" wx:if="{{item.price}}">¥{{item.price}}</text>
+    </view>
+  </view>
+</view>
+
+
+<!-- ==================== 发布动态：跳转到已有发布页 ==================== -->
+<view class="tab-content" wx:if="{{activeTab === 'postDynamic'}}">
+  <view class="publish-page">
+    <view class="publish-title">选择发布类型</view>
+    <view class="publish-grid">
+      <view class="publish-item" bindtap="goPublish" data-type="resell">
+        <view class="publish-icon" style="background:#ff9500;">🏷️</view>
+        <text class="publish-name">闲置转卖</text>
+        <text class="publish-tip">出售你的闲置物品</text>
+      </view>
+      <view class="publish-item" bindtap="goPublish" data-type="lost">
+        <view class="publish-icon" style="background:#34c759;">🔍</view>
+        <text class="publish-name">失物招领</text>
+        <text class="publish-tip">发布丢失或拾到的物品</text>
+      </view>
+      <view class="publish-item" bindtap="goPublish" data-type="help">
+        <view class="publish-icon" style="background:#007aff;">🤝</view>
+        <text class="publish-name">万能帮助</text>
+        <text class="publish-tip">发布求助或提供帮助</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+<!-- ==================== 校园任务：任务列表 ==================== -->
+<view class="tab-content" wx:if="{{activeTab === 'campusTask'}}">
+  <view wx:if="{{taskList.length === 0}}" class="empty-tip">暂无校园任务</view>
+  <view class="task-card" wx:for="{{taskList}}" wx:key="taskId" bindtap="toTaskDetail" data-task="{{item}}">
+    <view class="task-header">
+      <image class="task-avatar" src="{{item.avatarImage || '/images/default_avatar.png'}}" mode="aspectFill"></image>
+      <view class="task-user-info">
+        <text class="task-username">{{item.username || '匿名'}}</text>
+        <text class="task-time">{{item.taskStartTime}}</text>
+      </view>
+      <text class="task-category-tag">#{{item.category}}</text>
+    </view>
+    <view class="task-body">
+      <view class="task-row"><text class="task-label">性别要求：</text><text>{{item.taskSexdemand || '不限'}}</text></view>
+      <view class="task-row"><text class="task-label">物品个数：</text><text>{{item.taskGoodsNum || '-'}}个</text></view>
+      <view class="task-row"><text class="task-label">物品体积：</text><text>{{item.taskSize || '-'}}</text></view>
+    </view>
+    <view class="task-address-box">
+      <view class="task-address-row">
+        <view class="addr-dot addr-dot-start">起</view>
+        <text class="task-address-text">{{item.addressHome.university}}-{{item.addressHome.campus}}-{{item.addressHome.detailAddress}}</text>
+      </view>
+      <view class="task-address-row">
+        <view class="addr-dot addr-dot-end">终</view>
+        <text class="task-address-text">{{item.addressGo.university}}-{{item.addressGo.campus}}-{{item.addressGo.detailAddress}}</text>
+      </view>
+    </view>
+    <view class="task-footer">
+      <text class="task-price">¥{{item.taskReward}}</text>
+      <text class="task-status">{{item.taskStatus}}</text>
+    </view>
+  </view>
+</view>
+
+
+<!-- ==================== 我的周边：高校校区信息 ==================== -->
+<view class="tab-content" wx:if="{{activeTab === 'mySurroundings'}}">
+  <view wx:if="{{collegeList.length === 0}}" class="empty-tip">暂无校区信息</view>
+  <view class="college-card" wx:for="{{collegeList}}" wx:key="universityId">
+    <view class="college-header">
+      <image class="college-icon" wx:if="{{item.universityIconUrl}}" src="{{item.universityIconUrl}}" mode="aspectFill"></image>
+      <view class="college-icon college-icon-default" wx:else>🏫</view>
+      <view class="college-info">
+        <text class="college-name">{{item.universityName}}</text>
+        <text class="college-date" wx:if="{{item.dateAdded}}">入驻时间：{{item.dateAdded}}</text>
+      </view>
+      <view class="college-status {{item.use_status === '1' ? 'status-active' : 'status-inactive'}}">
+        {{item.use_status === '1' ? '已开通' : '未开通'}}
+      </view>
+    </view>
+    <view class="college-desc" wx:if="{{item.description}}">{{item.description}}</view>
+    <view class="college-desc" wx:else style="color:#ccc;">暂无简介</view>
+  </view>
+  <view class="surround-tip">— 以上为系统已入驻高校 —</view>
+</view>

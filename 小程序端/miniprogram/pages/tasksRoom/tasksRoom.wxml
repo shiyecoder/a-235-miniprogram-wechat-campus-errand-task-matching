@@ -1,0 +1,71 @@
+<!--pages/tasksRoom/tasksRoom.wxml-->
+<view style="border-bottom: 1px rgb(228, 225, 225) solid;">
+  <view class="taskArea">
+      <text style="font-weight: bold;">任务专区</text>
+      <text class="smart-badge">智能匹配</text>
+  </view>
+  <view class="taskArea_choose">
+    <text class="module {{activeData === 2 ? 'active' : ''}}"  
+    bindtap="switchData" data-index="2"
+    style="width: 24%;margin: 0%;margin-left: 30rpx;">快递帮帮</text>
+    <text class="module {{activeData === 4 ? 'active' : ''}}"
+    bindtap="switchData" data-index="4"
+    style="width: 24%;">购物帮帮</text>
+    <text class="module {{activeData === 8 ? 'active' : ''}}"
+    bindtap="switchData" data-index="8"
+    style="width: 24%;">万能帮帮</text>
+  </view>
+</view>
+
+<view class="taskArea_list">
+  <view class="show_publish_order">
+    <view wx:for="{{tasks}}" wx:for-item="item" wx:for-index="index" wx:key="index" data-index="{{item}}" bind:tap="navigateToTaskDetails">
+      <view class="order-item">
+          <!-- 匹配度标签 -->
+          <view class="match-tag match-{{item.matchScore >= 85 ? 'high' : item.matchScore >= 70 ? 'mid' : item.matchScore >= 55 ? 'low' : 'normal'}}">
+            <text class="match-level">{{item.matchLevel}}</text>
+            <text class="match-score">{{item.matchScore}}%</text>
+          </view>
+
+          <view class="order-header">
+              <view class="order-title">
+                <image class="taskUserAva" src="{{item.avatarImage}}"></image>
+                <view class="text-container">
+                  <text style="margin-left: 15rpx;">{{item.username}}</text>
+                  <text class="taskPublishTime" style="font-weight: normal;font-size: 20rpx; padding-right: 10rpx;">{{item.taskStartTime}}</text>
+                </view>
+              </view>
+            <text class="order-time tagCate"> #{{item.category}}</text>
+          </view>
+          <view class="order-description">
+            <view><text>性别要求：{{item.taskSexdemand}}</text></view>
+            <view><text>物品个数：{{item.taskGoodsNum}}个</text></view>
+            <view><text>物品体积：{{item.taskSize}}</text></view>
+          </view>
+
+          <view class="taskInfo">
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <image src="../../images/tasks/qi.png" class="inner-circle" mode="aspectFit"/>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.addressHome.university}}-{{item.addressHome.campus}}-{{item.addressHome.detailAddress}}</text>
+            </view>
+            <view class="taskAddress">
+              <view class="rounded-circle">
+                <image src="../../images/tasks/zhong.png" class="inner-circle" mode="aspectFit"/>
+              </view>
+              <text class="taskLocation" style="color: #1cd304; ">{{item.addressGo.university}}-{{item.addressGo.campus}}-{{item.addressGo.detailAddress}}</text>
+            </view>
+          </view>
+
+          <view class="order-footer">
+            <text class="order-price">单价：{{item.taskReward}}元</text>
+            <button id="order-button" style="width: 30%;" bind:tap="showModal">抢单</button>
+          </view>
+      </view>
+  </view>
+  </view>
+  
+  <view wx:if="{{hasMore}}" class="loadmore loading">正在加载...</view>
+  <view wx:else class="loadmore">没有更多内容了</view>
+</view>

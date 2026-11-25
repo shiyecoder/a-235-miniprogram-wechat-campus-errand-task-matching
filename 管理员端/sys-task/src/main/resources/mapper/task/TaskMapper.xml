@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.task.mapper.TaskMapper">
+    
+    <resultMap type="Task" id="TaskResult">
+        <result property="taskId"    column="task_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="taskCategoryId"    column="task_category_id"    />
+        <result property="taskCode"    column="task_code"    />
+        <result property="taskTitle"    column="task_title"    />
+        <result property="taskDescription"    column="task_description"    />
+        <result property="taskHomeaddressId"    column="task_homeAddress_id"    />
+        <result property="taskGoaddressId"    column="task_goAddress_id"    />
+        <result property="taskReward"    column="task_reward"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="taskStartTime"    column="task_start_time"    />
+        <result property="taskDeadlineTime"    column="task_deadline_time"    />
+        <result property="taskUniversity"    column="task_university"    />
+        <result property="taskSexdemand"    column="task_sexDemand"    />
+        <result property="taskFileurl"    column="task_fileUrl"    />
+        <result property="taskImageurl"    column="task_imageUrl"    />
+        <result property="taskGoodsNum"    column="task_goods_num"    />
+        <result property="taskSize"    column="task_size"    />
+        <result property="username"    column="username"    />
+        <result property="categoryName"    column="category_name"    />
+        <result property="homeAddress"    column="home_address"    />
+        <result property="goAddress"    column="go_address"    />
+    </resultMap>
+
+    <sql id="selectTaskVo">
+        select t.task_id, t.user_id, t.task_category_id, t.task_code, t.task_title, t.task_description,
+               t.task_homeAddress_id, t.task_goAddress_id, t.task_reward, t.task_status,
+               t.task_start_time, t.task_deadline_time, t.task_university, t.task_sexDemand,
+               t.task_fileUrl, t.task_imageUrl, t.task_goods_num, t.task_size,
+               u.username,
+               c.CategoryName AS category_name,
+               CONCAT(ah.university, ah.campus, ah.detail_address) AS home_address,
+               CONCAT(ag.university, ag.campus, ag.detail_address) AS go_address
+        from task t
+        LEFT JOIN user u ON t.user_id = u.user_id
+        LEFT JOIN task_categories c ON t.task_category_id = c.CategoryId
+        LEFT JOIN address ah ON t.task_homeAddress_id = ah.address_id
+        LEFT JOIN address ag ON t.task_goAddress_id = ag.address_id
+    </sql>
+
+    <select id="selectTaskList" parameterType="Task" resultMap="TaskResult">
+        <include refid="selectTaskVo"/>
+        <where>  
+            <if test="userId != null "> and t.user_id = #{userId}</if>
+            <if test="taskCategoryId != null "> and t.task_category_id = #{taskCategoryId}</if>
+            <if test="taskCode != null and taskCode != ''"> and t.task_code like concat('%', #{taskCode}, '%')</if>
+            <if test="taskTitle != null  and taskTitle != ''"> and t.task_title like concat('%', #{taskTitle}, '%')</if>
+            <if test="taskDescription != null  and taskDescription != ''"> and t.task_description like concat('%', #{taskDescription}, '%')</if>
+            <if test="taskHomeaddressId != null  and taskHomeaddressId != ''"> and t.task_homeAddress_id = #{taskHomeaddressId}</if>
+            <if test="taskGoaddressId != null  and taskGoaddressId != ''"> and t.task_goAddress_id = #{taskGoaddressId}</if>
+            <if test="taskReward != null "> and t.task_reward = #{taskReward}</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and t.task_status = #{taskStatus}</if>
+            <if test="taskStartTime != null "> and t.task_start_time = #{taskStartTime}</if>
+            <if test="taskDeadlineTime != null "> and t.task_deadline_time = #{taskDeadlineTime}</if>
+            <if test="taskUniversity != null  and taskUniversity != ''"> and t.task_university = #{taskUniversity}</if>
+            <if test="taskSexdemand != null  and taskSexdemand != ''"> and t.task_sexDemand = #{taskSexdemand}</if>
+            <if test="taskFileurl != null  and taskFileurl != ''"> and t.task_fileUrl = #{taskFileurl}</if>
+            <if test="taskImageurl != null  and taskImageurl != ''"> and t.task_imageUrl = #{taskImageurl}</if>
+            <if test="taskGoodsNum != null  and taskGoodsNum != ''"> and t.task_goods_num = #{taskGoodsNum}</if>
+            <if test="taskSize != null  and taskSize != ''"> and t.task_size = #{taskSize}</if>
+        </where>
+    </select>
+    
+    <select id="selectTaskByTaskId" parameterType="Long" resultMap="TaskResult">
+        <include refid="selectTaskVo"/>
+        where t.task_id = #{taskId}
+    </select>
+        
+    <insert id="insertTask" parameterType="Task" useGeneratedKeys="true" keyProperty="taskId">
+        insert into task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="taskCategoryId != null">task_category_id,</if>
+            <if test="taskCode != null">task_code,</if>
+            <if test="taskTitle != null">task_title,</if>
+            <if test="taskDescription != null">task_description,</if>
+            <if test="taskHomeaddressId != null">task_homeAddress_id,</if>
+            <if test="taskGoaddressId != null">task_goAddress_id,</if>
+            <if test="taskReward != null">task_reward,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="taskStartTime != null">task_start_time,</if>
+            <if test="taskDeadlineTime != null">task_deadline_time,</if>
+            <if test="taskUniversity != null">task_university,</if>
+            <if test="taskSexdemand != null">task_sexDemand,</if>
+            <if test="taskFileurl != null">task_fileUrl,</if>
+            <if test="taskImageurl != null">task_imageUrl,</if>
+            <if test="taskGoodsNum != null">task_goods_num,</if>
+            <if test="taskSize != null">task_size,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="taskCategoryId != null">#{taskCategoryId},</if>
+            <if test="taskCode != null">#{taskCode},</if>
+            <if test="taskTitle != null">#{taskTitle},</if>
+            <if test="taskDescription != null">#{taskDescription},</if>
+            <if test="taskHomeaddressId != null">#{taskHomeaddressId},</if>
+            <if test="taskGoaddressId != null">#{taskGoaddressId},</if>
+            <if test="taskReward != null">#{taskReward},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="taskStartTime != null">#{taskStartTime},</if>
+            <if test="taskDeadlineTime != null">#{taskDeadlineTime},</if>
+            <if test="taskUniversity != null">#{taskUniversity},</if>
+            <if test="taskSexdemand != null">#{taskSexdemand},</if>
+            <if test="taskFileurl != null">#{taskFileurl},</if>
+            <if test="taskImageurl != null">#{taskImageurl},</if>
+            <if test="taskGoodsNum != null">#{taskGoodsNum},</if>
+            <if test="taskSize != null">#{taskSize},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTask" parameterType="Task">
+        update task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="taskCategoryId != null">task_category_id = #{taskCategoryId},</if>
+            <if test="taskCode != null">task_code = #{taskCode},</if>
+            <if test="taskTitle != null">task_title = #{taskTitle},</if>
+            <if test="taskDescription != null">task_description = #{taskDescription},</if>
+            <if test="taskHomeaddressId != null">task_homeAddress_id = #{taskHomeaddressId},</if>
+            <if test="taskGoaddressId != null">task_goAddress_id = #{taskGoaddressId},</if>
+            <if test="taskReward != null">task_reward = #{taskReward},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="taskStartTime != null">task_start_time = #{taskStartTime},</if>
+            <if test="taskDeadlineTime != null">task_deadline_time = #{taskDeadlineTime},</if>
+            <if test="taskUniversity != null">task_university = #{taskUniversity},</if>
+            <if test="taskSexdemand != null">task_sexDemand = #{taskSexdemand},</if>
+            <if test="taskFileurl != null">task_fileUrl = #{taskFileurl},</if>
+            <if test="taskImageurl != null">task_imageUrl = #{taskImageurl},</if>
+            <if test="taskGoodsNum != null">task_goods_num = #{taskGoodsNum},</if>
+            <if test="taskSize != null">task_size = #{taskSize},</if>
+        </trim>
+        where task_id = #{taskId}
+    </update>
+
+    <delete id="deleteTaskByTaskId" parameterType="Long">
+        delete from task where task_id = #{taskId}
+    </delete>
+
+    <delete id="deleteTaskByTaskIds" parameterType="String">
+        delete from task where task_id in 
+        <foreach item="taskId" collection="array" open="(" separator="," close=")">
+            #{taskId}
+        </foreach>
+    </delete>
+</mapper>

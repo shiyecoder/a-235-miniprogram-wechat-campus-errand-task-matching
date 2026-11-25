@@ -1,0 +1,69 @@
+<!-- 支付密码弹窗组件 - 仿微信支付 -->
+<view class="pay-mask" wx:if="{{show}}" bindtap="onMaskTap">
+  <view class="pay-dialog" catchtap="preventBubble">
+    <!-- 状态：输入密码 -->
+    <view wx:if="{{status === 'input'}}">
+      <view class="pay-header">
+        <view class="pay-close" bindtap="onClose">✕</view>
+        <text class="pay-title">{{title || '请输入支付密码'}}</text>
+        <view class="pay-close" style="visibility:hidden;">✕</view>
+      </view>
+      <view class="pay-amount" wx:if="{{amount}}">
+        <text class="pay-amount-symbol">¥</text>
+        <text class="pay-amount-num">{{amount}}</text>
+      </view>
+      <view class="pay-method" wx:if="{{amount}}">
+        <text class="pay-method-text">余额支付</text>
+      </view>
+      <!-- 6位密码输入框 -->
+      <view class="pwd-box">
+        <view class="pwd-item {{index < password.length ? 'filled' : ''}}" wx:for="{{[0,1,2,3,4,5]}}" wx:key="*this">
+          <view class="pwd-dot" wx:if="{{index < password.length}}"></view>
+        </view>
+      </view>
+      <view class="pay-forget" bindtap="onForget">忘记密码？</view>
+      <!-- 数字键盘 -->
+      <view class="keyboard">
+        <view class="kb-row">
+          <view class="kb-key" bindtap="onKeyTap" data-key="1">1</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="2">2</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="3">3</view>
+        </view>
+        <view class="kb-row">
+          <view class="kb-key" bindtap="onKeyTap" data-key="4">4</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="5">5</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="6">6</view>
+        </view>
+        <view class="kb-row">
+          <view class="kb-key" bindtap="onKeyTap" data-key="7">7</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="8">8</view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="9">9</view>
+        </view>
+        <view class="kb-row">
+          <view class="kb-key kb-empty"></view>
+          <view class="kb-key" bindtap="onKeyTap" data-key="0">0</view>
+          <view class="kb-key kb-del" bindtap="onDelete">⌫</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态：支付处理中 -->
+    <view class="pay-loading" wx:if="{{status === 'loading'}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">支付处理中...</text>
+    </view>
+
+    <!-- 状态：支付成功 -->
+    <view class="pay-success" wx:if="{{status === 'success'}}">
+      <view class="success-icon">✓</view>
+      <text class="success-text">支付成功</text>
+    </view>
+
+    <!-- 状态：支付失败 -->
+    <view class="pay-fail" wx:if="{{status === 'fail'}}">
+      <view class="fail-icon">✕</view>
+      <text class="fail-text">{{failMsg || '支付失败'}}</text>
+      <view class="fail-retry" bindtap="onRetry">重新输入</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.orders.mapper.OrdersMapper">
+    
+    <resultMap type="Orders" id="OrdersResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="taskId"    column="task_id"    />
+        <result property="courierId"    column="courier_id"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="refundId"    column="refund_id"    />
+        <result property="orderAddresshome"    column="order_addressHome"    />
+        <result property="orderAddressgo"    column="order_addressGo"    />
+        <result property="orderCode"    column="order_code"    />
+        <result property="orderReward"    column="order_reward"    />
+        <result property="orderPublishtime"    column="order_publishTime"    />
+        <result property="orderDeadlinetime"    column="order_deadlineTime"    />
+        <result property="orderStatus"    column="order_status"    />
+        <result property="isdelete"    column="isdelete"    />
+        <result property="orderRemark"    column="order_remark"    />
+        <result property="orderCreatetime"    column="order_createTime"    />
+    </resultMap>
+    <sql id="selectOrdersVo">
+        select order_id, user_id, task_id, courier_id, category_id, refund_id, order_addressHome, order_addressGo, order_code, order_reward, order_publishTime, order_deadlineTime, order_status, isdelete, order_remark, order_createTime from orders
+    </sql>
+    <select id="selectOrdersList" parameterType="Orders" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="taskId != null "> and task_id = #{taskId}</if>
+            <if test="courierId != null "> and courier_id = #{courierId}</if>
+            <if test="categoryId != null "> and category_id = #{categoryId}</if>
+            <if test="orderAddresshome != null "> and order_addressHome = #{orderAddresshome}</if>
+            <if test="orderAddressgo != null "> and order_addressGo = #{orderAddressgo}</if>
+            <if test="orderReward != null "> and order_reward = #{orderReward}</if>
+            <if test="orderPublishtime != null "> and order_publishTime = #{orderPublishtime}</if>
+            <if test="orderDeadlinetime != null "> and order_deadlineTime = #{orderDeadlinetime}</if>
+            <if test="orderStatus != null  and orderStatus != ''"> and order_status = #{orderStatus}</if>
+            <if test="orderRemark != null  and orderRemark != ''"> and order_remark = #{orderRemark}</if>
+            <if test="orderCreatetime != null "> and order_createTime = #{orderCreatetime}</if>
+        </where>
+    </select>
+    <select id="selectOrdersByOrderId" parameterType="Long" resultMap="OrdersResult">
+        <include refid="selectOrdersVo"/>
+        where order_id = #{orderId}
+    </select>
+    <insert id="insertOrders" parameterType="Orders" useGeneratedKeys="true" keyProperty="orderId">
+        insert into orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="taskId != null">task_id,</if>
+            <if test="courierId != null">courier_id,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="refundId != null">refund_id,</if>
+            <if test="orderAddresshome != null">order_addressHome,</if>
+            <if test="orderAddressgo != null">order_addressGo,</if>
+            <if test="orderCode != null">order_code,</if>
+            <if test="orderReward != null">order_reward,</if>
+            <if test="orderPublishtime != null">order_publishTime,</if>
+            <if test="orderDeadlinetime != null">order_deadlineTime,</if>
+            <if test="orderStatus != null">order_status,</if>
+            <if test="isdelete != null">isdelete,</if>
+            <if test="orderRemark != null">order_remark,</if>
+            <if test="orderCreatetime != null">order_createTime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="taskId != null">#{taskId},</if>
+            <if test="courierId != null">#{courierId},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="refundId != null">#{refundId},</if>
+            <if test="orderAddresshome != null">#{orderAddresshome},</if>
+            <if test="orderAddressgo != null">#{orderAddressgo},</if>
+            <if test="orderCode != null">#{orderCode},</if>
+            <if test="orderReward != null">#{orderReward},</if>
+            <if test="orderPublishtime != null">#{orderPublishtime},</if>
+            <if test="orderDeadlinetime != null">#{orderDeadlinetime},</if>
+            <if test="orderStatus != null">#{orderStatus},</if>
+            <if test="isdelete != null">#{isdelete},</if>
+            <if test="orderRemark != null">#{orderRemark},</if>
+            <if test="orderCreatetime != null">#{orderCreatetime},</if>
+         </trim>
+    </insert>
+    <update id="updateOrders" parameterType="Orders">
+        update orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="courierId != null">courier_id = #{courierId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="refundId != null">refund_id = #{refundId},</if>
+            <if test="orderAddresshome != null">order_addressHome = #{orderAddresshome},</if>
+            <if test="orderAddressgo != null">order_addressGo = #{orderAddressgo},</if>
+            <if test="orderCode != null">order_code = #{orderCode},</if>
+            <if test="orderReward != null">order_reward = #{orderReward},</if>
+            <if test="orderPublishtime != null">order_publishTime = #{orderPublishtime},</if>
+            <if test="orderDeadlinetime != null">order_deadlineTime = #{orderDeadlinetime},</if>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="isdelete != null">isdelete = #{isdelete},</if>
+            <if test="orderRemark != null">order_remark = #{orderRemark},</if>
+            <if test="orderCreatetime != null">order_createTime = #{orderCreatetime},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+    <delete id="deleteOrdersByOrderId" parameterType="Long">
+        delete from orders where order_id = #{orderId}
+    </delete>
+    <delete id="deleteOrdersByOrderIds" parameterType="String">
+        delete from orders where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+
+
+<!--    ==============================================================     -->
+    <resultMap id="orderResultMap" type="com.ruoyi.orders.domain.vo.OrderVo">
+        <id property="orderId" column="order_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="courierId" column="courier_id"/>
+        <result property="taskId" column="task_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="refundId" column="refund_id"/>
+        <result property="orderAddressHome" column="order_addressHome"/>
+        <result property="orderAddressGo" column="order_addressGo"/>
+        <result property="orderCode" column="order_code"/>
+        <result property="orderReward" column="order_reward"/>
+        <result property="orderPublishTime" column="order_publishTime"/>
+        <result property="orderDeadlineTime" column="order_deadlineTime"/>
+        <result property="orderStatus" column="order_status"/>
+        <result property="isdelete" column="isdelete"/>
+        <result property="orderRemark" column="order_remark"/>
+        <result property="orderCreateTime" column="order_createTime"/>
+        <result property="publisherUsername" column="publisher_username"/>
+        <result property="publisherPhoneNumber" column="publisher_phoneNumber"/>
+        <result property="publisherAvatar" column="publisher_avatar"/>
+        <result property="courierUsername" column="courier_username"/>
+        <result property="courierPhoneNumber" column="courier_phoneNumber"/>
+        <result property="courierAvatar" column="courier_avatar"/>
+        <result property="taskTitle" column="task_title"/>
+        <result property="taskDescription" column="task_description"/>
+        <result property="taskReward" column="task_reward"/>
+        <result property="taskStatus" column="task_status"/>
+        <result property="taskStartTime" column="task_start_time"/>
+        <result property="taskDeadlineTime" column="task_deadline_time"/>
+        <result property="taskUniversity" column="task_university"/>
+        <result property="taskSexDemand" column="task_sexDemand"/>
+        <result property="taskFileUrl" column="task_fileUrl"/>
+        <result property="taskImageUrl" column="task_imageUrl"/>
+        <result property="taskGoodsNum" column="task_goods_num"/>
+        <result property="taskSize" column="task_size"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="orderAddressHomeId" column="order_addressHome_id"/>
+        <result property="orderAddressHomeRecipientName" column="order_addressHome_recipient_name"/>
+        <result property="orderAddressHomePhoneNumber" column="order_addressHome_phone_number"/>
+        <result property="orderAddressHomeProvince" column="order_addressHome_province"/>
+        <result property="orderAddressHomeCity" column="order_addressHome_city"/>
+        <result property="orderAddressHomeDistrict" column="order_addressHome_district"/>
+        <result property="orderAddressHomeUniversity" column="order_addressHome_university"/>
+        <result property="orderAddressHomeCampus" column="order_addressHome_campus"/>
+        <result property="orderAddressHomeDetail" column="order_addressHome_detail"/>
+        <result property="orderAddressGoId" column="order_addressGo_id"/>
+        <result property="orderAddressGoRecipientName" column="order_addressGo_recipient_name"/>
+        <result property="orderAddressGoPhoneNumber" column="order_addressGo_phone_number"/>
+        <result property="orderAddressGoProvince" column="order_addressGo_province"/>
+        <result property="orderAddressGoCity" column="order_addressGo_city"/>
+        <result property="orderAddressGoDistrict" column="order_addressGo_district"/>
+        <result property="orderAddressGoUniversity" column="order_addressGo_university"/>
+        <result property="orderAddressGoCampus" column="order_addressGo_campus"/>
+        <result property="orderAddressGoDetail" column="order_addressGo_detail"/>
+    </resultMap>
+
+    <!--SQL-->
+    <sql id="selectOrderVo">
+        SELECT
+        o.order_id,
+        o.user_id,
+        o.courier_id,
+        o.task_id,
+        o.category_id,
+        o.refund_id,
+        o.order_addressHome,
+        o.order_addressGo,
+        o.order_code,
+        o.order_reward,
+        o.order_publishTime,
+        o.order_deadlineTime,
+        o.order_status,
+        o.isdelete,
+        o.order_remark,
+        o.order_createTime,
+        u1.username AS publisher_username,
+        u1.phone_number AS publisher_phoneNumber,
+        u1.avatar_image AS publisher_avatar,
+        u2.username AS courier_username,
+        u2.phone_number AS courier_phoneNumber,
+        u2.avatar_image AS courier_avatar,
+        t.task_title,
+        t.task_description,
+        t.task_reward,
+        t.task_status,
+        t.task_start_time,
+        t.task_deadline_time,
+        t.task_university,
+        t.task_sexDemand,
+        t.task_fileUrl,
+        t.task_imageUrl,
+        t.task_goods_num,
+        t.task_size,
+        c.CategoryName AS category_name,
+        ah.address_id AS order_addressHome_id,
+        ah.recipient_name AS order_addressHome_recipient_name,
+        ah.phone_number AS order_addressHome_phone_number,
+        ah.province AS order_addressHome_province,
+        ah.city AS order_addressHome_city,
+        ah.district AS order_addressHome_district,
+        ah.university AS order_addressHome_university,
+        ah.campus AS order_addressHome_campus,
+        ah.detail_address AS order_addressHome_detail,
+        ag.address_id AS order_addressGo_id,
+        ag.recipient_name AS order_addressGo_recipient_name,
+        ag.phone_number AS order_addressGo_phone_number,
+        ag.province AS order_addressGo_province,
+        ag.city AS order_addressGo_city,
+        ag.district AS order_addressGo_district,
+        ag.university AS order_addressGo_university,
+        ag.campus AS order_addressGo_campus,
+        ag.detail_address AS order_addressGo_detail
+        FROM
+        orders o
+        LEFT JOIN
+        USER u1 ON o.user_id = u1.user_id
+        LEFT JOIN
+        USER u2 ON o.courier_id = u2.user_id
+        LEFT JOIN
+        task t ON o.task_id = t.task_id
+        LEFT JOIN
+        task_categories c ON o.category_id = c.CategoryId
+        LEFT JOIN
+        address ah ON o.order_addressHome = ah.address_id
+        LEFT JOIN
+        address ag ON o.order_addressGo = ag.address_id
+    </sql>
+
+    <!--查询出指定分类的订单-->
+    <select id="selectOrderInfoByCategoryId" parameterType="Orders" resultMap="orderResultMap">
+        <include refid="selectOrderVo"/>
+        <where>
+            <if test="categoryId != null "> and o.category_id = #{categoryId}</if>
+            <if test="userId != null "> and o.user_id = #{userId}</if>
+            <if test="taskId != null "> and o.task_id = #{taskId}</if>
+            <if test="courierId != null "> and o.courier_id = #{courierId}</if>
+            <if test="orderCode != null and orderCode != ''"> and o.order_code like concat('%', #{orderCode}, '%')</if>
+            <if test="orderStatus != null and orderStatus != ''"> and o.order_status = #{orderStatus}</if>
+            <if test="orderPublishtime != null "> and o.order_publishTime = #{orderPublishtime}</if>
+        </where>
+    </select>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</mapper>

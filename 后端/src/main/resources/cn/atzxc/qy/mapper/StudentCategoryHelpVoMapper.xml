@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.atzxc.qy.mapper.StudentCategoryHelpVoMapper">
+    <resultMap type="cn.atzxc.qy.domain.vo.StudentCategoryHelpVo" id="StudentCategoryHelpVoResult">
+        <id property="shelpId" column="shelp_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="avatarImage" column="avatar_image"/>
+        <result property="username" column="username"/>
+        <result property="categoryName" column="CategoryNickname"/>
+        <result property="CategoryId" column="CategoryId"/>
+        <result property="statusName" column="StatusNickname"/>
+        <result property="status_id" column="status_id"/>
+        <result property="title" column="title"/>
+        <result property="Price" column="Price"/>
+        <result property="imageURL" column="imageURL"/>
+        <result property="remark" column="remark"/>
+        <result property="Description" column="Description"/>
+        <result property="CreateTime" column="CreateTime"/>
+    </resultMap>
+
+    <sql id="selectStudentCategoryHelpVo">
+        SELECT
+            sh.shelp_id,
+            sh.user_id,
+            us.username,
+            us.avatar_image,
+            sh.CategoryId,
+            tc.CategoryName AS CategoryNickname,
+            sh.status_id,
+            ts.status_name AS StatusNickname,
+            sh.title,
+            sh.Price,
+            sh.imageURL,
+            sh.Description,
+            sh.remark,
+            sh.CreateTime
+        FROM
+            students_help sh
+                JOIN
+            task_categories tc ON sh.CategoryId = tc.CategoryId
+                JOIN
+            task_status ts ON sh.status_id = ts.status_id
+                JOIN
+            user us ON sh.user_id = us.user_id
+    </sql>
+
+    <select id="getStudentCategoryHelpVoList" resultMap="StudentCategoryHelpVoResult">
+        <include refid="selectStudentCategoryHelpVo"/>
+    </select>
+
+    <select id="getMyStudentCategoryHelpVoList" resultMap="StudentCategoryHelpVoResult" parameterType="Long">
+        <include refid="selectStudentCategoryHelpVo"/>
+        WHERE sh.user_id = #{userid}
+    </select>
+
+    <select id="getStudentCategoryHelpVoById" parameterType="Long" resultMap="StudentCategoryHelpVoResult">
+        <include refid="selectStudentCategoryHelpVo"/>
+        WHERE shelp_id = #{id}
+    </select>
+
+    <insert id="insertStudentHelp" parameterType="cn.atzxc.qy.domain.vo.StudentCategoryHelpVo"
+            keyProperty="shelpId">
+        INSERT INTO students_help
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="CategoryId != null">CategoryId,</if>
+            <if test="status_id != null">status_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="Price != null">Price,</if>
+            <if test="imageURL != null and imageURL != ''">imageURL,</if>
+            <if test="Description != null">Description,</if>
+            <if test="remark != null">remark,</if>
+            <if test="CreateTime != null">CreateTime,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="CategoryId != null">#{CategoryId},</if>
+            <if test="status_id != null">#{status_id},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="Price != null">#{Price},</if>
+            <if test="imageURL != null and imageURL != ''">#{imageURL},</if>
+            <if test="Description != null">#{Description},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="CreateTime != null">#{CreateTime},</if>
+        </trim>
+    </insert>
+</mapper>

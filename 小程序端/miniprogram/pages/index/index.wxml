@@ -1,0 +1,118 @@
+<!-- 第一部分 个人登录以及余额样式 -->
+<view class="head-box" >
+    <!-- <view class="level"> -->
+    <view class="level" bind:tap="toLoginChoosePage">
+        <image class="top_avatar" src="http://atzxc-blog.oss-cn-hangzhou.aliyuncs.com/mall/tb_image_share_1686199800066.jpg" mode="widthFix"></image>
+        <view class="level head-right">
+            <view class="welcome">
+                <text class="nickName" style="font-size: 30rpx;">{{islogin?user.username:'未登录'}}</text>
+                <text class="phoneNum" style="font-size: 28rpx;">{{islogin?user.phoneNumber:''}}</text>
+            </view>
+            <!-- 用户如果是已经认证，则状态为1，否则为未认证 -->
+            <view class="level qishou_auth" wx:if="{{islogin}}" style="{{user.authStatus == '未认证'?'background-color:#ccc':''}}">{{user.authStatus}}</view>
+        </view>
+    </view>
+    <!-- 余额模块 -->
+    <view class="level balance_box" wx:if="{{islogin}}">
+        <view>
+            <view class="money">
+                <text>余额</text>
+                <text class="money-text">￥{{user.balance}}</text>
+            </view>
+            <view class="balance_text">点击查看详情可以提现！</view>
+        </view>
+        <view class="share-btn" bind:tap="selectDetails">查看详情</view>
+    </view>
+</view>
+
+<!-- 第二部分 所在学校样式 -->
+<view class="level universityCurrent" wx:if="{{islogin}}">
+    <view style="display: flex;flex: 3;justify-content: center;">所在学校</view>
+    <view style="display: flex;flex: 3;align-items: center;margin-right: 20rpx;" bind:tap="chooseCollege" >
+      <image class="right" src="{{right_arrow}}" mode="widthFix"> </image>
+        {{user.university===null?"请点击选择学校":user.university}}
+    </view>
+</view>
+
+<!-- 第三部分 订单模块 循环显示订单菜单 -->
+<view class="level menu_box" wx:if="{{islogin}}">
+    <block wx:for="{{menuList}}" wx:for-index="index" wx:for-item="item" wx:key="item">
+        <view class="menu_list" bindtap="tabClick" data-item="{{item}}">
+            <image class="menu_img" src="{{item.src}}" mode="widthFix"></image>
+            <view class="tab-text">{{item.title}}</view>
+        </view>
+    </block>
+</view>
+
+<!-- 第四部分 功能列表 -->
+<view class="info-box" wx:if="{{islogin}}">
+    <button class="row" style="width: 100%;" bind:tap="toPageChoose" data-index="1">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">个人信息</text>
+        </view>
+        <!-- <image class="right" src="{{right_arrow}}" mode="widthFix"></image> -->
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+    <button class="row" style="width: 100%;" bind:tap="toPageChoose" data-index="2">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">收货地址</text>
+        </view>
+        <!-- <image class="right" src="{{right_arrow}}" mode="widthFix"></image> -->
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+    <button class="row" style="width: 100%;" bind:tap="toPageChoose" data-index="3">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">骑手认证</text>
+        </view>
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+    <button class="row" style="width: 100%;" bind:tap="toPageChoose" data-index="4">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">支付密码管理</text>
+        </view>
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+</view>
+
+<view class="info-box">
+    <button class="row" style="width: 100%;">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">在线客服</text>
+        </view>
+        <!-- <image class="right" src="{{right_arrow}}" mode="widthFix"></image> -->
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+
+    <button class="row" style="width: 100%;">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">关于我们</text>
+        </view>
+        <!-- <image class="right" src="{{right_arrow}}" mode="widthFix"></image> -->
+        <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view>
+    </button>
+    <button class="row" style="width: 100%;">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">版本信息</text>
+        </view>
+        <view style="color: #949596;">1.0.0</view>
+    </button>
+</view>
+
+<!-- 最后一部分 如果已经登录，则显示退出登录，如果没有登录，则不显示 -->
+<view class="info-box" wx:if="{{islogin}}">
+    <button class="row" style="width: 100%;" bind:tap="getOut">
+        <view class="left">
+            <icon type="success" size="16" color="#A0E7F8"></icon>
+            <text class="text">退出登录</text>
+        </view>
+        <!-- <view style="font-size: 50rpx;font-weight: normal;color: #949596;">></view> -->
+    </button>
+    
+</view>

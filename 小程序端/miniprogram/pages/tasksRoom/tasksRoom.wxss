@@ -1,0 +1,303 @@
+Page{
+  background-color: white;
+}
+/* 搜索框外面的样式 */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  padding-top: 0%;
+  padding-bottom: 0%;
+}
+/* 搜索框 -样式 */
+.search-bar {
+  /* position: fixed; */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d4d4d4;
+  /* background-color: #f5f5f5; */
+  padding: 5px;
+  background-color: white;
+  border-radius: 20px;
+  margin: 10px;
+  /* z-index: 999;  */
+  /* 保证搜索框在最上层 */
+}
+/* 搜索框 - 样式 */
+.search-input1 {
+  flex: 5;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 14px;
+  margin-right: 20px; /* 添加间距，使输入框与按钮有一定的间隔 */
+}
+/* 搜索框 - 按钮样式 */
+.search-button1 {
+  flex: 1;
+  background-color: #8be4fa;
+  color: #fff;
+  padding: 4px 4px;
+  /* border: none; */
+  border-radius: 20px; /* 与输入框一致的圆角 */
+  /* cursor: pointer; */
+  font-size: 14px;
+  width: 10rpx; 
+  /* 设置按钮宽度自适应内容 */
+}
+/* 搜索框下面的文字标题 */
+.taskArea{
+  padding: 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.smart-badge {
+  font-size: 22rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #56CCF2, #2F80ED);
+  padding: 4rpx 18rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+}
+
+/* 任务分区 - 分类 */
+.taskArea_choose{
+  display: flex;
+  width: 100%;
+
+}
+/* 导航栏的四个模块 综合设置 */
+.module{
+  flex: 0 0 auto;
+  color: rgb(133, 133, 133); /* 设置文字颜色为黑色 */
+  padding: 3px;
+  font-size: 25rpx;
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  border-radius: 0px;
+}
+/* 点击了哪种检索方式的样式 */
+.active{
+  font-weight: bold;
+  font-size: 27rpx;
+  color: #141414;
+}
+
+
+
+/* 任务接单列表，列出各种任务的样式 */
+.taskArea_list{
+  padding: 2px;
+  padding-bottom: 0px;
+  margin: 10rpx;
+}
+.show_publish_order {
+  width: 100%;
+  border-radius: 8px;
+}
+/* 接单区标题 */
+.order-item {
+  position: relative;
+  background-color: #ffffff;
+  margin-top: 15rpx;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10rpx rgba(90, 90, 90, 0.2);
+}
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.order-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+.taskUserAva{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+/* 任务名称 */
+.text-container {
+  display: flex;
+  flex-direction: column;
+}
+/* 身份信息 */
+.text-container text {
+  margin-left: 5px; /* 为了增加行内文字之间的间距 */
+}
+.order-time {
+  font-size: 12px;
+  color: #999;
+}
+.order-description {
+  background-color: rgba(239, 252, 252, 0.993);
+  padding: 15rpx;
+  border-radius: 10rpx;
+  /* border: 1px solid rgb(36, 255, 255); */
+  font-size: 14px;
+  color: rgb(0, 0, 0);
+  margin-bottom: 10px;
+}
+/* ------------- */
+/* 起始 - 终点 */
+.taskFirstInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e2e2;
+}
+.taskAddress {
+  font-size: 35rpx;
+  /* font-weight: bold; */
+  /* color: rgb(255, 91, 91); */
+  color: rgb(204, 4, 4);
+  margin-bottom:15rpx;
+  display: flex;
+  /* 水平居中 */
+  /* justify-content: center;  */
+  align-items: center; /* 垂直居中 */
+  justify-content: flex-start; /* 左对齐 */
+  position: relative;
+
+}
+.rounded-circle {
+  width: 25px; /* 圆形的直径，可根据需要调整 */
+  height: 25px; /* 圆形的直径，可根据需要调整 */
+
+  overflow: hidden; /* 隐藏圆形外部溢出的部分 */
+  /* display: flex; */
+}
+.inner-circle {
+  width: 100%; /* 宽度充满圆形 */
+  height: 100%; /* 高度充满圆形 */
+  /* 设置背景颜色 */
+  /* background-color: #42f593;  */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* color: rgb(250, 250, 250);  */
+  /* 文字颜色 */
+  font-size: 12px; /* 文字大小 */
+}
+/* .taskGoLocationText, .taskHomeLocationText{ */
+  /* border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 10px;
+  display: flex; */
+  /* 水平居中 */
+  /* justify-content: center;  */
+  /* 垂直居中 */
+  /* align-items: center;  */
+/* } */
+
+.taskLocation{
+  /* flex:14; */
+  font-size: 14px;
+  margin-left: 20rpx;
+}
+
+
+
+.tagCate{
+  font-size: 29rpx;
+  font-weight: inherit;
+  margin-top:15rpx;
+  text-align: right !important;
+  margin-right: 15rpx;
+  background-color: rgb(212, 208, 255);
+  border-radius: 30rpx;
+  padding:10rpx;
+  padding-top: 3rpx;
+  padding-bottom: 3rpx;
+  /* border: 1px solid #ccc; */
+  color: rgb(0, 68, 255);
+}
+
+
+
+
+
+
+
+
+.order-footer {
+  display: flex;
+  /* justify-content: space-between; */
+  align-items: center;
+}
+.order-price {
+  font-size: 14px;
+  color: rgb(255, 4, 4);
+}
+/* 详情按钮 */
+#order-button{
+  padding: 0%;
+  background-color: #0adfee;
+  color: white;
+  margin-right: 0%;
+  /* padding: 8px 16px; */
+  /* border: none; */
+  border-radius: 4px;
+  font-weight: normal;
+  cursor: pointer;
+  text-align: center;
+}
+.loadmore {
+  margin-top: 30px;
+  color: #888;
+  font-size: 30rpx;
+  line-height: 100rpx;
+  text-align: center;
+}
+
+/* 匹配度标签 */
+.match-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  margin-bottom: 12rpx;
+}
+.match-level {
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+.match-score {
+  font-weight: 500;
+}
+.match-high {
+  background: linear-gradient(135deg, rgba(255,107,107,0.12), rgba(255,107,107,0.05));
+  color: #e74c3c;
+  border: 1rpx solid rgba(255,107,107,0.3);
+}
+.match-mid {
+  background: linear-gradient(135deg, rgba(47,128,237,0.12), rgba(47,128,237,0.05));
+  color: #2F80ED;
+  border: 1rpx solid rgba(47,128,237,0.3);
+}
+.match-low {
+  background: linear-gradient(135deg, rgba(39,174,96,0.12), rgba(39,174,96,0.05));
+  color: #27ae60;
+  border: 1rpx solid rgba(39,174,96,0.3);
+}
+.match-normal {
+  background: rgba(153,153,153,0.08);
+  color: #999;
+  border: 1rpx solid rgba(153,153,153,0.2);
+}
+  
+

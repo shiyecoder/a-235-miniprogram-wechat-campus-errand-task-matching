@@ -1,0 +1,128 @@
+
+<!-- 轮播图 -->
+<!-- <view class="location">
+  <view class="addr_Choose">
+    <text> {{homeUniversity}}</text>
+  </view>
+</view> -->
+<!-- 循环图片，后期用于广告与公告 -->
+<!-- 
+    indicator-dots： 这个属性表示是否显示面板指示点（小圆点），设置为 true 则显示，设置为 false 则不显示。
+    indicator-active-color="#fff"： 这个属性定义了面板指示点激活时的颜色，即当前页面对应的指示点的颜色。在这里，指示点激活时的颜色被设置为白色（#fff）。
+    autoplay： 这个属性表示是否自动切换页面，设置为 true 则开启自动播放，设置为 false 则关闭。在你的代码中，它被设置为自动播放。
+    interval="3500"： 这个属性定义了自动切换的时间间隔，单位是毫秒。在你的代码中，它被设置为 3500 毫秒，即 3.5 秒。
+    circular： 这个属性表示是否采用衔接滑动，设置为 true 则启用衔接滑动，即滑动到最后一页再滑动会回到第一页。在你的代码中，它被设置为启用。
+ -->
+ <!-- button_s:给轮播图设置左右边距 -->
+ <view class="button_s">
+  <swiper class="swiper_lun" indicator-dots indicator-active-color="#fff" autoplay interval="3000" circular>
+    <swiper-item wx:for="{{loop}}" wx:key="index">
+        <image src="{{item.loopAdvertiseUrl}}" mode="aspectFill"/>
+    </swiper-item>
+  </swiper>
+</view>
+<!-- 功能专区 两行 四列-->
+<view class="button_s">
+  <view class="buttons">
+    <view class="line">
+      <view class="button" bindtap="onButtonClick" id="1">
+        <image src="../../images/home/fun/delivery.png" mode="aspectFit" />
+        <text>要取快递</text>
+      </view>
+      <view class="button" bindtap="onButtonClick" id="2">
+        <image src="../../images/home/fun/BackDelivery.png" mode="aspectFit" />
+        <text>要寄快递</text>
+      </view>
+      <!-- <view class="button" bindtap="onButtonClick" id="3">
+        <image src="../../images/home/fun/printfile.png" mode="aspectFit" />
+        <text>我要打印</text>
+      </view> -->
+      <view class="button" bindtap="onButtonClick" id="4">
+        <image src="../../images/home/fun/shopping.png" mode="aspectFit" />
+        <text>我要购物</text>
+      </view>
+      <view class="button" bindtap="onButtonClick" id="8">
+        <image src="../../images/home/fun/allHelp.png" mode="aspectFit" />
+        <text>万能帮帮</text>
+      </view>
+    </view>
+    <view class="line">
+      <view class="button" bindtap="onButtonClick" id="5">
+        <image src="../../images/home/fun/callRun.png" mode="aspectFit" />
+        <text>叫个跑腿</text>
+      </view>
+      <view class="button" bindtap="onButtonClick" id="6">
+        <image src="../../images/home/fun/reShopping.png" mode="aspectFit" />
+        <text>我要转卖</text>
+      </view>
+      <view class="button" bindtap="onButtonClick" id="7">
+        <image src="../../images/home/fun/lostAndFound.png" mode="aspectFit" />
+        <text>失物招领</text>
+      </view>
+      <!-- <view class="button" bindtap="onButtonClick" id="8">
+        <image src="../../images/home/fun/allHelp.png" mode="aspectFit" />
+        <text>万能帮帮</text>
+      </view> -->
+    </view>
+  </view>
+</view>
+<!-- 二手市场以及失物招领专区 -->
+<view class="RecommendArea">
+  <!-- 万能市场模块 -->
+  <view class="Shopper">
+    <view class="Shoper-left" style="position: relative;">
+      <text class="text-order">万能广场</text>
+      <view style="position: absolute; bottom: -3px;  width: 70%; border-bottom: 5px solid #8dd7f5;margin-left: 10px;"></view>
+    </view>
+    <view class="Shoper-right"><text class="text-all" bind:tap="goToAllPage">全部 ></text></view>
+  </view>
+  <!-- 万能广场瀑布流 -->
+  <view class="content">
+    <view class="left">
+      <view wx:for="{{lList}}" wx:key="index" class="product-item" data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img" wx:if="{{item.imageURL}}">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-body">
+            <view class="product-title">{{item.title}}</view>
+            <view class="product-desc" wx:if="{{item.description}}">{{item.description}}</view>
+            <view class="product-price">¥ {{item.price}}</view>
+            <view class="product-footer">
+                <view class="product-user">
+                    <image wx:if="{{item.avatarImage}}" class="product-avatar" src="{{item.avatarImage}}" mode="aspectFit"/>
+                    <view wx:else class="product-avatar-default">{{item.username[0] || '匿'}}</view>
+                    <text class="product-username">{{item.username}}</text>
+                </view>
+                <text class="{{item.categoryName==='转卖' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}</text>
+            </view>
+          </view>
+      </view>
+    </view>
+    <view class="right">
+      <view wx:for="{{rList}}" wx:key="index" class="product-item" data-id="{{item.shelpId}}" bind:tap="toDetailsPage">
+          <view class="product-img" wx:if="{{item.imageURL}}">
+            <image mode="widthFix" src="{{item.imageURL}}"></image>
+          </view>
+          <view class="product-body">
+            <view class="product-title">{{item.title}}</view>
+            <view class="product-desc" wx:if="{{item.description}}">{{item.description}}</view>
+            <view class="product-price">¥ {{item.price}}</view>
+            <view class="product-footer">
+                <view class="product-user">
+                    <image wx:if="{{item.avatarImage}}" class="product-avatar" src="{{item.avatarImage}}" mode="aspectFit"/>
+                    <view wx:else class="product-avatar-default">{{item.username[0] || '匿'}}</view>
+                    <text class="product-username">{{item.username}}</text>
+                </view>
+                <text class="{{item.categoryName==='转卖' ? 'reshell' : 'lostFound'}}"># {{item.categoryName}}</text>
+            </view>
+          </view>
+      </view>
+    </view>
+  </view>
+
+
+  <view wx:if="{{hasMore}}" class="loadmore loading">正在加载111...</view>
+  <view wx:else class="loadmore">没有更多内容了</view>
+
+</view>
+

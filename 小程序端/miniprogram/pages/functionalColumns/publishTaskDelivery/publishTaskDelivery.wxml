@@ -1,0 +1,124 @@
+<!-- 第一部分 -->
+<view style="margin-top: 10px;"></view>
+<view class="publishTask"> 
+  <!-- 1.1 快递大小选择 -->
+  <view style="margin-left: 10px;margin-bottom: 10px;"><text>快递尺寸</text></view>
+  <view class="SizeChoose">
+    <button id="custom-button" bindtap="onButtonClick" data-size="small" 
+    style="{{selectedSize === 'small' ? 'border: 1px solid #A0E7F8;color:#A0E7F8;font-weight: bold;' : ''}}">小件</button>
+    <button id="custom-button" bindtap="onButtonClick" data-size="medium"
+    style="{{selectedSize === 'medium' ? 'border: 1px solid #A0E7F8;color:#A0E7F8;font-weight: bold;' : ''}}">中件</button>
+    <button id="custom-button" bindtap="onButtonClick" data-size="large"
+    style="{{selectedSize === 'large' ? 'border: 1px solid #A0E7F8;color:#A0E7F8;font-weight: bold;' : ''}}">大件</button>
+  </view>
+  
+  <!-- 1.2 取件信息输入 -->
+  <view>
+    <view style="margin-top:15px;margin-left: 10px;margin-bottom: 10px;">
+      <text>取件信息</text>
+    </view>
+    <!-- 设置文本框居中 -->
+    <view style="display: flex;justify-content: center;align-items: center;">
+      <textarea id="custom-button" class="input" style="border: 1px solid #ccc;width: 100%; padding-top: 10px;padding-left: 10px;height: 100px;" name="remark" placeholder="取件信息仅接单员可见" auto-focus="true" bindinput="textareaChange"/>
+    </view>
+  </view> 
+  
+  <!-- 1.3 图片选择区域 -->
+  <view class="imageButton">
+    <image wx:for="{{imageList}}" wx:for-item="image" wx:key="tempFilePath" src="{{image.tempFilePath}}" mode="aspectFit" style="width: 100rpx; height: 100rpx;border: 3rpx solid #cacaca;border-radius: 15px;margin-right: 10rpx;" bind:tap="previewImage" data-src="{{image.tempFilePath}}"></image>
+    <view bindtap="chooseImage" class="imageChoose" style="width: 100rpx; height: 100rpx;margin: 0px;display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <image src="../../../images/functionIcon/addimage.png" mode="aspectFit" style="width: 70rpx; height: 70rpx;"></image>
+      <text style="font-size: 20rpx;margin-bottom: 5rpx;">添加图片</text>
+    </view>
+  </view>
+  
+  <!-- 1.4 快递详细信息 -->
+  <view>
+    <view class="detailCommon" style="border-top: 1rpx solid #eeeeee;margin-top: 20rpx;">
+      <text>快递件数</text>
+      <view style="color:#36c4e7 ;">
+        <picker mode="selector" bindchange="bindDeliveryPickerChange" value="{{DeliveryNumIndex}}" range="{{DeliveryNum}}">
+          <view class="picker">{{DeliveryNum[DeliveryNumIndex]}}件></view>
+        </picker>
+      </view>
+    </view> 
+    <view class="detailCommon">
+      <text>送达日期</text>
+      <view style="color:#36c4e7 ;">
+        <picker mode="selector" bindchange="bindDateDayPickerChange" value="{{dateDayIndex}}" range="{{dateDay}}">
+          <view class="picker">{{dateDay[dateDayIndex]}}></view>
+        </picker>
+      </view>
+    </view> 
+    <view class="detailCommon">
+      <text>送达时间</text>
+      <view style="color:#36c4e7 ;">
+        <picker bindchange="bindTimePickerChange" mode="time" value="{{startTime}}">{{startTime}} 送达></picker>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 第二部分 个人信息 -->
+<view class="publishTask">
+  <!-- 2.2 购买、收货地址薄 -->
+  <view style="margin: 20rpx;margin-top:15px">
+    <!-- 购买地址 -->
+    <view style="display: flex;border-bottom: 1px solid #ccc;padding-bottom: 15rpx;">
+      <view style="flex: 1; display: flex;align-items: center;font-size: 27rpx;margin-right: 20rpx;">取货地址</view>
+      <view style="flex: 3;">
+        <view>{{addressHome.university}}{{addressHome.campus}} {{addressHome.detailAddress}}</view>
+        <view style="font-size: 25rpx;color: rgb(88, 85, 85);">{{addressHome.recipientName}} {{addressHome.phoneNumber}}</view>
+      </view>
+      <view style="flex: 1;display: flex;align-items: center;justify-content: center;">
+        <view style="border: 1px solid #ccc;border-radius: 30px;font-size: 25rpx;padding:10rpx;" bind:tap="addressChoose" data-index="11">地址薄</view>
+      </view>
+    </view>
+    <!-- 收货地址 -->
+    <view style="display: flex;margin-top: 10rpx;">
+      <view style="flex: 1; display: flex;align-items: center;font-size: 27rpx;margin-right: 20rpx;">收货地址</view>
+      <view style="flex: 3;">
+        <view>{{addressGo.university}}{{addressGo.campus}} {{addressGo.detailAddress}}</view>
+        <view style="font-size: 25rpx;color: rgb(88, 85, 85);">{{addressGo.recipientName}} {{addressGo.phoneNumber}}</view>
+      </view>
+      <view style="flex: 1;display: flex;align-items: center;justify-content: center;">
+        <view style="border: 1px solid #ccc;border-radius: 30px;font-size: 25rpx;padding:10rpx;" bind:tap="addressChoose" data-index="22">地址薄</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 更多要求 -->
+<view class="publishTask">
+  <view class="detailCommon">
+    <text>性别要求</text>
+    <view style="color:#36c4e7 ;">
+        <picker mode="selector" bindchange="bindSexDemandPickerChange" value="{{sexDemandIndex}}" range="{{sexDemand}}">
+          <view class="picker">{{sexDemand[sexDemandIndex]}}></view>
+        </picker>
+      </view>
+  </view> 
+  <view class="detailCommon">
+    <text>优惠卷</text>
+    <text bind:tap="changePage" style="color:#36c4e7 ;">选择优惠卷></text>
+  </view> 
+  <view class="detailCommon">
+    <text>备注</text>
+    <input style="text-align: right;" placeholder="输入备注信息" class="right-align-input" bindinput="remarkInputChange"/>
+  </view>
+</view>
+
+<!-- 占用空间，让最后一部分全部显示出来，避免底部菜单遮挡 -->
+<view style="height:123rpx"></view>
+
+<!-- 最后一部分，菜单栏 -->
+<view class="bottom-menu">
+  <view class="left-content">
+    <text class="left-text">需要支付:￥{{task.taskReward}}</text>
+  </view>
+  
+  <view class="right-content">
+    <button type="primary" size="mini" plain="false" style="color:rgb(0, 0, 0);border-radius: 10px;margin-right: 10px;border: 1px solid #a8a7a7;">广告减免</button>
+    <button type="primary" size="mini" style="color:rgb(255, 255, 255);border-radius: 10px;background-color: #36c4e7;" bind:tap="createTask">提交订单</button>
+  </view>
+</view>

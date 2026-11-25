@@ -1,0 +1,19 @@
+<!--pages/editNickName/editNickName.wxml-->
+<view class="edit_nickName_wrap">
+    <view class="edit_nickName">
+        <!-- <input type="text" value="{{nickName}}" placeholder="请输入昵称"  maxlength="10"/> -->
+        <view>
+  <input type="text" value="{{nickName}}" placeholder="请输入昵称" maxlength="10" bindinput="onInput"/>
+</view>
+
+    </view>
+    <view class="str_count_wrap">
+        <view class="str_count">
+            {{count}}/10
+        </view>
+    </view>
+    <view class="tip">昵称支持输入1-10个字，可输入特殊符号。</view>
+    <view class="save_button">
+        <button bind:tap="saveUsername">保存</button>
+    </view>
+</view>

@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="balance-card">
+    <text class="balance-label">当前余额（元）</text>
+    <text class="balance-value">¥ {{balance}}</text>
+  </view>
+
+  <view class="section-title">选择充值金额</view>
+  <view class="amount-grid">
+    <view class="amount-item {{selectedAmount === item ? 'selected' : ''}}"
+          wx:for="{{amountList}}" wx:key="*this"
+          bindtap="selectAmount" data-amount="{{item}}">
+      <text class="amount-num">{{item}}</text>
+      <text class="amount-unit">元</text>
+    </view>
+  </view>
+
+  <view class="custom-box">
+    <text class="custom-label">自定义金额</text>
+    <input class="custom-input" type="digit" placeholder="请输入充值金额"
+           value="{{customAmount}}" bindinput="onCustomInput" />
+  </view>
+
+  <view class="recharge-info">
+    <text>充值金额：</text>
+    <text class="recharge-amount">¥ {{finalAmount || '0.00'}}</text>
+  </view>
+
+  <button class="recharge-btn" bindtap="onRecharge">立即充值</button>
+</view>
+
+<pay-dialog id="payDialog" show="{{showPayDialog}}" amount="{{finalAmount}}" title="充值确认"
+            bind:confirm="onPayConfirm" bind:close="onPayClose" bind:success="onPaySuccess" />
